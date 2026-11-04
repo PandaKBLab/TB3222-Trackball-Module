@@ -1,2 +1,0 @@
-config SHIELD_TB3222_DEMO
-    def_bool $(shields_list_contains,tb3222_demo)

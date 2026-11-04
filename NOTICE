@@ -14,10 +14,5 @@ Integration changes: module naming, public header path, self-contained header,
 Kconfig dependency formatting, and PAW3222LU-TJDU identification in the binding.
 Runtime changes, if any, are recorded in docs/driver-provenance.md.
 
-Corne example keymap is derived from zmkfirmware/zmk at revision
-4dd95d7840eb3d5a3f59bb29fbf1ab054715ef85, app/boards/shields/corne/corne.keymap.
-Copyright 2020 The ZMK Contributors. SPDX-License-Identifier: MIT.
-Its MIT license text is included in LICENSES/MIT-ZMK.txt.
-
 This package contains customer integration materials and external module
 footprints only. It does not contain or license the internal hardware design.

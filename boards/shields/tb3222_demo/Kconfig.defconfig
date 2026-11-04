@@ -1,6 +1,0 @@
-if SHIELD_TB3222_DEMO
-
-config ZMK_KEYBOARD_NAME
-    default "TB3222 Demo"
-
-endif

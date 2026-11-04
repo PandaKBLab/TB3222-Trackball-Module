@@ -1,8 +1,0 @@
-/* SPDX-License-Identifier: Apache-2.0 */
-#include "tb3222-hardware.dtsi"
-/ {
-    tb3222_listener: tb3222_listener {
-        compatible = "zmk,input-listener";
-        device = <&tb3222>;
-    };
-};
