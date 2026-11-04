@@ -24,4 +24,7 @@
   (pad "" np_thru_hole circle (at 5.5 -5.5) (size 1.6 1.6) (drill 1.6) (layers "*.Cu" "*.Mask"))
   (pad "" np_thru_hole circle (at -5.5 5.5) (size 1.6 1.6) (drill 1.6) (layers "*.Cu" "*.Mask"))
   (pad "" np_thru_hole circle (at 5.5 5.5) (size 1.6 1.6) (drill 1.6) (layers "*.Cu" "*.Mask"))
+  (fp_rect (start 0.000000 -2.479100) (end 2.108200 2.679700) (stroke (width 0.1) (type default)) (fill none) (layer "F.Fab"))
+  (fp_rect (start 0.000000 -2.479100) (end 2.108200 2.679700) (stroke (width 0.15) (type default)) (fill none) (layer "F.SilkS"))
+  (fp_text user "LENS" (at 1.0541 -3.0997) (layer "F.SilkS") (effects (font (size 0.65 0.65) (thickness 0.1))))
 )

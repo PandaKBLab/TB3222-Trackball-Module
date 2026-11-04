@@ -13,8 +13,10 @@
 <text x="53" y="420" font-size="18" fill="#31819d" text-anchor="middle" font-weight="700">17.0</text>
 <rect x="110" y="160" width="510" height="510" rx="30" fill="#205d86" stroke="#88aabd" stroke-width="1.5"/>
 <text x="365" y="192" font-size="15" fill="#e8f5fc" text-anchor="middle" font-weight="700">SENSOR FACE / FPC AT BOTTOM</text>
-<text x="365" y="369" font-size="31" fill="#dcebf4" text-anchor="middle" font-weight="700">TB3222</text>
-<text x="365" y="397" font-size="12" fill="#b7d3e4" text-anchor="middle" font-weight="400">EXTERNAL INTERFACE ONLY</text>
+<text x="260" y="369" font-size="31" fill="#dcebf4" text-anchor="middle" font-weight="700">TB3222</text>
+<text x="260" y="397" font-size="12" fill="#b7d3e4" text-anchor="middle" font-weight="400">INTERFACE ONLY</text>
+<rect x="365.0" y="340.627" width="63.246" height="154.764" fill="none" stroke="#e7a052" stroke-width="2"/>
+<text x="396.623" y="328.627" font-size="12" fill="#f5d6ae" text-anchor="middle" font-weight="700">OPTICAL</text>
 <circle cx="200.0" cy="250.0" r="26" fill="#b3c6d0"/><circle cx="200.0" cy="250.0" r="22.5" fill="#eef4f8"/>
 <circle cx="530.0" cy="250.0" r="26" fill="#b3c6d0"/><circle cx="530.0" cy="250.0" r="22.5" fill="#eef4f8"/>
 <circle cx="200.0" cy="580.0" r="26" fill="#b3c6d0"/><circle cx="200.0" cy="580.0" r="22.5" fill="#eef4f8"/>

@@ -1,0 +1,359 @@
+{
+  "devices": {
+    "b628435d374d455ba4a603f115cb63db": {
+      "uuid": "b628435d374d455ba4a603f115cb63db",
+      "path": "本地自用库",
+      "attributes": {
+        "Add into BOM": "yes",
+        "Convert to PCB": "yes",
+        "Designator": "U",
+        "Footprint": "3ced9138c3fa446cad3161301532fa57",
+        "Name": "TB3222",
+        "Symbol": "05bd309b898c496988b461a2f173219d",
+        "Manufacturer": "PandaKBLab",
+        "Manufacturer Part": "TB3222",
+        "Sensor": "PAW3222LU-TJDU",
+        "Supply": "3.3 V",
+        "Logic": "3.3 V",
+        "PCB thickness": "1.0 mm",
+        "Connection": "Castellated module interface",
+        "Optical window": "No host cutout",
+        "SymbolName": "{\"name\":\"TB3222_Module_6Pin\",\"uuid\":\"05bd309b898c496988b461a2f173219d\",\"source\":\"\"}",
+        "FootprintName": "{\"name\":\"TB3222_Castellated_17x17mm\",\"uuid\":\"3ced9138c3fa446cad3161301532fa57\",\"source\":\"\"}",
+        "Description": "TB3222 / PAW3222LU-TJDU；6信号成品模块器件；1脚方形，其余长圆；含透镜位置丝印。"
+      },
+      "images": [],
+      "ticket": 1,
+      "updateTime": 1793791218000,
+      "createTime": 1793791218000,
+      "title": "tb3222_castellated_17x17mm",
+      "description": "TB3222 / PAW3222LU-TJDU；6信号成品模块器件；1脚方形，其余长圆；含透镜位置丝印。",
+      "display_title": "TB3222_Castellated_17x17mm",
+      "creator": {
+        "uuid": null,
+        "nickname": null,
+        "username": null
+      },
+      "modifier": {
+        "uuid": null,
+        "nickname": null,
+        "username": null
+      },
+      "owner": {
+        "uuid": null,
+        "nickname": null,
+        "username": null
+      },
+      "custom_tags": "[]",
+      "symbol_type": 2
+    },
+    "fbfaa6b962df46ccb422c188b1f1d600": {
+      "uuid": "fbfaa6b962df46ccb422c188b1f1d600",
+      "path": "本地自用库",
+      "attributes": {
+        "Add into BOM": "yes",
+        "Convert to PCB": "yes",
+        "Designator": "U",
+        "Footprint": "b47641c38a5c45d8bd501ee5011ccac7",
+        "Name": "TB3222",
+        "Symbol": "05bd309b898c496988b461a2f173219d",
+        "Manufacturer": "PandaKBLab",
+        "Manufacturer Part": "TB3222",
+        "Sensor": "PAW3222LU-TJDU",
+        "Supply": "3.3 V",
+        "Logic": "3.3 V",
+        "PCB thickness": "1.0 mm",
+        "Connection": "Castellated module interface",
+        "Optical window": "No host cutout",
+        "SymbolName": "{\"name\":\"TB3222_Module_6Pin\",\"uuid\":\"05bd309b898c496988b461a2f173219d\",\"source\":\"\"}",
+        "FootprintName": "{\"name\":\"TB3222_Castellated_M1p4_17x17mm\",\"uuid\":\"b47641c38a5c45d8bd501ee5011ccac7\",\"source\":\"\"}",
+        "Description": "TB3222 / PAW3222LU-TJDU；6信号成品模块器件；1脚方形，其余长圆；含透镜位置丝印。"
+      },
+      "images": [],
+      "ticket": 1,
+      "updateTime": 1793791218000,
+      "createTime": 1793791218000,
+      "title": "tb3222_castellated_m1p4_17x17mm",
+      "description": "TB3222 / PAW3222LU-TJDU；6信号成品模块器件；1脚方形，其余长圆；含透镜位置丝印。",
+      "display_title": "TB3222_Castellated_M1p4_17x17mm",
+      "creator": {
+        "uuid": null,
+        "nickname": null,
+        "username": null
+      },
+      "modifier": {
+        "uuid": null,
+        "nickname": null,
+        "username": null
+      },
+      "owner": {
+        "uuid": null,
+        "nickname": null,
+        "username": null
+      },
+      "custom_tags": "[]",
+      "symbol_type": 2
+    },
+    "9b1f4dda962f4727ba4004f4cf1aae43": {
+      "uuid": "9b1f4dda962f4727ba4004f4cf1aae43",
+      "path": "本地自用库",
+      "attributes": {
+        "Add into BOM": "yes",
+        "Convert to PCB": "yes",
+        "Designator": "U",
+        "Footprint": "9c444709372141928f1f02f801aff497",
+        "Name": "TB3222",
+        "Symbol": "6721ed1198f14a7495d1503c5c66f6cd",
+        "Manufacturer": "PandaKBLab",
+        "Manufacturer Part": "TB3222",
+        "Sensor": "PAW3222LU-TJDU",
+        "Supply": "3.3 V",
+        "Logic": "3.3 V",
+        "PCB thickness": "1.0 mm",
+        "Connection": "FPC / wires; mechanical footprint only",
+        "Optical window": "No host cutout",
+        "SymbolName": "{\"name\":\"TB3222_Module_Mechanical\",\"uuid\":\"6721ed1198f14a7495d1503c5c66f6cd\",\"source\":\"\"}",
+        "FootprintName": "{\"name\":\"TB3222_M1p4_17x17mm\",\"uuid\":\"9c444709372141928f1f02f801aff497\",\"source\":\"\"}",
+        "Description": "TB3222 / PAW3222LU-TJDU；机械固定器件，FPC电气连接另接。"
+      },
+      "images": [],
+      "ticket": 1,
+      "updateTime": 1793791218000,
+      "createTime": 1793791218000,
+      "title": "tb3222_m1p4_17x17mm",
+      "description": "TB3222 / PAW3222LU-TJDU；机械固定器件，FPC电气连接另接。",
+      "display_title": "TB3222_M1p4_17x17mm",
+      "creator": {
+        "uuid": null,
+        "nickname": null,
+        "username": null
+      },
+      "modifier": {
+        "uuid": null,
+        "nickname": null,
+        "username": null
+      },
+      "owner": {
+        "uuid": null,
+        "nickname": null,
+        "username": null
+      },
+      "custom_tags": "[]",
+      "symbol_type": 21
+    },
+    "9e63a8657555441eadedc9b966272eb0": {
+      "uuid": "9e63a8657555441eadedc9b966272eb0",
+      "path": "本地自用库",
+      "attributes": {
+        "Add into BOM": "yes",
+        "Convert to PCB": "yes",
+        "Designator": "U",
+        "Footprint": "ec5cde1492ac441583f006fe9c6e98ea",
+        "Name": "TB3222",
+        "Symbol": "05bd309b898c496988b461a2f173219d",
+        "Manufacturer": "PandaKBLab",
+        "Manufacturer Part": "TB3222",
+        "Sensor": "PAW3222LU-TJDU",
+        "Supply": "3.3 V",
+        "Logic": "3.3 V",
+        "PCB thickness": "1.0 mm",
+        "Connection": "Castellated module interface",
+        "Optical window": "3.0 x 6.0 mm, R0.5",
+        "SymbolName": "{\"name\":\"TB3222_Module_6Pin\",\"uuid\":\"05bd309b898c496988b461a2f173219d\",\"source\":\"\"}",
+        "FootprintName": "{\"name\":\"TB3222_Castellated_M1p4_LensSlot_17x17mm\",\"uuid\":\"ec5cde1492ac441583f006fe9c6e98ea\",\"source\":\"\"}",
+        "Description": "TB3222 / PAW3222LU-TJDU；6信号成品模块器件；1脚方形，其余长圆；3×6mm R0.5透镜开槽。"
+      },
+      "images": [],
+      "ticket": 1,
+      "updateTime": 1793791218000,
+      "createTime": 1793791218000,
+      "title": "tb3222_castellated_m1p4_lensslot_17x17mm",
+      "description": "TB3222 / PAW3222LU-TJDU；6信号成品模块器件；1脚方形，其余长圆；3×6mm R0.5透镜开槽。",
+      "display_title": "TB3222_Castellated_M1p4_LensSlot_17x17mm",
+      "creator": {
+        "uuid": null,
+        "nickname": null,
+        "username": null
+      },
+      "modifier": {
+        "uuid": null,
+        "nickname": null,
+        "username": null
+      },
+      "owner": {
+        "uuid": null,
+        "nickname": null,
+        "username": null
+      },
+      "custom_tags": "[]",
+      "symbol_type": 2
+    }
+  },
+  "symbols": {
+    "05bd309b898c496988b461a2f173219d": {
+      "uuid": "05bd309b898c496988b461a2f173219d",
+      "path": "本地自用库",
+      "ticket": 2,
+      "updateTime": 1793791193000,
+      "createTime": 1793790904000,
+      "title": "tb3222_module_6pin",
+      "description": "TB3222成品模块；PAW3222LU-TJDU；对外接口符号，不包含内部电路",
+      "display_title": "TB3222_Module_6Pin",
+      "creator": {
+        "uuid": null,
+        "nickname": null,
+        "username": null
+      },
+      "modifier": {
+        "uuid": null,
+        "nickname": null,
+        "username": null
+      },
+      "owner": {
+        "uuid": null,
+        "nickname": null,
+        "username": null
+      },
+      "custom_tags": "[]",
+      "docType": 2
+    },
+    "6721ed1198f14a7495d1503c5c66f6cd": {
+      "uuid": "6721ed1198f14a7495d1503c5c66f6cd",
+      "path": "本地自用库",
+      "ticket": 2,
+      "updateTime": 1793791195000,
+      "createTime": 1793790906000,
+      "title": "tb3222_module_mechanical",
+      "description": "TB3222成品模块；PAW3222LU-TJDU；对外接口符号，不包含内部电路",
+      "display_title": "TB3222_Module_Mechanical",
+      "creator": {
+        "uuid": null,
+        "nickname": null,
+        "username": null
+      },
+      "modifier": {
+        "uuid": null,
+        "nickname": null,
+        "username": null
+      },
+      "owner": {
+        "uuid": null,
+        "nickname": null,
+        "username": null
+      },
+      "custom_tags": "[]",
+      "docType": 21
+    }
+  },
+  "footprints": {
+    "3ced9138c3fa446cad3161301532fa57": {
+      "uuid": "3ced9138c3fa446cad3161301532fa57",
+      "path": "本地自用库",
+      "ticket": 1,
+      "updateTime": 1793790867000,
+      "createTime": 1793787170000,
+      "title": "tb3222_castellated_17x17mm",
+      "description": "TB3222成品模块宿主板封装；PAW3222LU-TJDU；17×17mm，PCB厚1mm；12个半孔焊接焊盘，6个逻辑引脚。",
+      "display_title": "TB3222_Castellated_17x17mm",
+      "creator": {
+        "uuid": null,
+        "nickname": null,
+        "username": null
+      },
+      "modifier": {
+        "uuid": null,
+        "nickname": null,
+        "username": null
+      },
+      "owner": {
+        "uuid": null,
+        "nickname": null,
+        "username": null
+      },
+      "custom_tags": "[]",
+      "docType": 4
+    },
+    "b47641c38a5c45d8bd501ee5011ccac7": {
+      "uuid": "b47641c38a5c45d8bd501ee5011ccac7",
+      "path": "本地自用库",
+      "ticket": 1,
+      "updateTime": 1793790870000,
+      "createTime": 1793787349000,
+      "title": "tb3222_castellated_m1p4_17x17mm",
+      "description": "TB3222成品模块宿主板封装；PAW3222LU-TJDU；17×17mm，PCB厚1mm；12个半孔焊盘和4个Ø1.6宿主板避让孔，用于M1.4螺丝。",
+      "display_title": "TB3222_Castellated_M1p4_17x17mm",
+      "creator": {
+        "uuid": null,
+        "nickname": null,
+        "username": null
+      },
+      "modifier": {
+        "uuid": null,
+        "nickname": null,
+        "username": null
+      },
+      "owner": {
+        "uuid": null,
+        "nickname": null,
+        "username": null
+      },
+      "custom_tags": "[]",
+      "docType": 4
+    },
+    "9c444709372141928f1f02f801aff497": {
+      "uuid": "9c444709372141928f1f02f801aff497",
+      "path": "本地自用库",
+      "ticket": 1,
+      "updateTime": 1793790873000,
+      "createTime": 1793787351000,
+      "title": "tb3222_m1p4_17x17mm",
+      "description": "TB3222成品模块机械安装封装；PAW3222LU-TJDU；17×17mm，PCB厚1mm；4个Ø1.6宿主板避让孔，用于M1.4螺丝；FPC或导线另接。",
+      "display_title": "TB3222_M1p4_17x17mm",
+      "creator": {
+        "uuid": null,
+        "nickname": null,
+        "username": null
+      },
+      "modifier": {
+        "uuid": null,
+        "nickname": null,
+        "username": null
+      },
+      "owner": {
+        "uuid": null,
+        "nickname": null,
+        "username": null
+      },
+      "custom_tags": "[]",
+      "docType": 4
+    },
+    "ec5cde1492ac441583f006fe9c6e98ea": {
+      "uuid": "ec5cde1492ac441583f006fe9c6e98ea",
+      "path": "本地自用库",
+      "ticket": 1,
+      "updateTime": 1793790876000,
+      "createTime": 1793790481000,
+      "title": "tb3222_castellated_m1p4_lensslot_17x17mm",
+      "description": "TB3222模块；1脚方形、其余长圆；3×6mm R0.5透镜开槽；仅宿主板，不修改模块PCB。",
+      "display_title": "TB3222_Castellated_M1p4_LensSlot_17x17mm",
+      "creator": {
+        "uuid": null,
+        "nickname": null,
+        "username": null
+      },
+      "modifier": {
+        "uuid": null,
+        "nickname": null,
+        "username": null
+      },
+      "owner": {
+        "uuid": null,
+        "nickname": null,
+        "username": null
+      },
+      "custom_tags": "[]",
+      "docType": 4
+    }
+  },
+  "panelLibs": {}
+}

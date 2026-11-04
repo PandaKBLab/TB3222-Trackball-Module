@@ -42,16 +42,26 @@ ZMK 接入时，在键盘配置的 west 依赖中固定本库提交，启用 SPI
 
 **当前不发布键盘示例代码或示例固件。后续只加入真实键盘测试过的接入配置。** 驱动已作为本库的 Zephyr/ZMK 模块整理，实物通信、方向、睡眠和功耗仍需在目标键盘上测试。
 
-## 封装下载
+## 器件库与封装下载
+
+优先下载[嘉立创EDA 完整器件库](hardware/easyeda/TB3222_Module_Library.elibz2)，其中已关联 **4 个器件、2 个符号、4 个封装**。导入后在“器件 → 本地自用库”搜索 **TB3222**。KiCad 用户可下载[符号库](hardware/kicad/TB3222.kicad_sym)，并将封装库名称设置为 **TB3222**。
+
+**1 号脚为 1.8 × 1.8 mm 方形焊盘，2～6 号脚为 2.2 × 1.6 mm 长圆形焊盘**；位置和脚号保持不变。中间长方形的透镜位置增加丝印参考框。新增 **LensSlot** 版包含 **3.0 × 6.0 mm、R0.5 圆角的宿主板贯穿开槽**，相对当前板图参考框每边约留 **0.4 mm** 余量，丝印放在槽外。
+
+仅 M1.4/FPC 版为**无 PCB 电气焊盘的机械器件**，FPC 座需独立接线，避免产生不存在的六脚焊盘映射。坐标均按传感器面视图；若翻面安装，须同步镜像整个器件及偏置的光学窗口。
+
+![器件与封装版本](docs/images/TB3222-cad-variants.svg)
+
 
 | 安装方式 | KiCad | 嘉立创EDA 专业版 |
 | --- | --- | --- |
 | 半孔焊接 | [Castellated](hardware/kicad/TB3222.pretty/TB3222_Castellated_17x17mm.kicad_mod) | [Castellated](hardware/easyeda/TB3222_Castellated_17x17mm.efoo) |
 | 半孔焊接 + M1.4 固定 | [Castellated + M1.4](hardware/kicad/TB3222.pretty/TB3222_Castellated_M1p4_17x17mm.kicad_mod) | [Castellated + M1.4](hardware/easyeda/TB3222_Castellated_M1p4_17x17mm.efoo) |
 | M1.4 固定，另接 FPC / 导线 | [M1.4](hardware/kicad/TB3222.pretty/TB3222_M1p4_17x17mm.kicad_mod) | [M1.4](hardware/easyeda/TB3222_M1p4_17x17mm.efoo) |
+| 半孔 + M1.4 + 透镜开槽 | [LensSlot](hardware/kicad/TB3222.pretty/TB3222_Castellated_M1p4_LensSlot_17x17mm.kicad_mod) | [LensSlot](hardware/easyeda/TB3222_Castellated_M1p4_LensSlot_17x17mm.efoo) |
 
 这些是**安装成品模块的宿主板封装**。其中 Ø1.6 mm 孔为宿主板建议避让孔，模块自身固定孔为 Ø1.5 mm。封装不包含模块内部线路，也不会自动生成轨迹球支架或透镜插脚避让。
 
 ## 许可
 
-本库软件、原创文档及对外封装按 [Apache-2.0](LICENSE) 发布。驱动第三方版权与来源见 [NOTICE](NOTICE)。此许可不授予未发布的内部硬件设计资料。
+本库软件、原创文档、符号、器件及对外封装按 [Apache-2.0](LICENSE) 发布。驱动第三方版权与来源见 [NOTICE](NOTICE)。此许可不授予未发布的内部硬件设计资料。

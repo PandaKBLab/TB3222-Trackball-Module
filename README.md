@@ -43,17 +43,27 @@ On both castellated edges, top to bottom is **VCC → GND → SCLK → MOTION �
 - **Castellated soldering:** use the host-board land pattern below. Check orientation, underside clearance and soldering conditions. Paste layers do not establish that the populated module is qualified for a second reflow cycle.
 - **Wires:** suitable for prototypes; provide mechanical support and strain relief.
 
-Host footprints do not drill lens holes or provide an optical window. Check lens-post protrusion before placing another PCB below the module.
+Regular footprints do not include an optical cutout; use the LensSlot variant for the host window. OEM lens mounting holes are not automatically drilled in the host. Check lens-post protrusion before placing another PCB below the module.
 
-## Host-board footprints
+## Symbols, devices and host-board footprints
+
+Download the [complete EasyEDA device library](hardware/easyeda/TB3222_Module_Library.elibz2) or the [KiCad symbol library](hardware/kicad/TB3222.kicad_sym). The EasyEDA package includes **4 devices, 2 symbols and 4 associated footprints**. In the device browser, select your local library and search **TB3222**. For KiCad, register the symbol library and name the footprint library **TB3222**.
+
+Pin 1 is a **1.8 × 1.8 mm square**; pins 2–6 are **2.2 × 1.6 mm oval** lands. Pad centers and signal numbering are unchanged. The central optical reference rectangle is shown on silkscreen. The **LensSlot** variant adds a **3.0 × 6.0 mm through cutout, R0.5 corners**, allowing about **0.4 mm per side** around the current PCB's reference rectangle. Its silkscreen frame sits outside the cutout.
+
+The FPC/M1.4-only variant is a **mechanical device with no electrical PCB pads**. Wire the FPC connector separately; it does not create six fictitious PCB pad connections. Coordinates use the sensor-face view. If mounting the module flipped, mirror the entire device, including the offset optical window.
+
+![CAD variants](docs/images/TB3222-cad-variants.svg)
+
 
 | Installation | KiCad | EasyEDA, professional edition |
 | --- | --- | --- |
 | Castellated pads | [Castellated](hardware/kicad/TB3222.pretty/TB3222_Castellated_17x17mm.kicad_mod) | [Castellated](hardware/easyeda/TB3222_Castellated_17x17mm.efoo) |
 | Castellated pads + M1.4 | [Castellated + M1.4](hardware/kicad/TB3222.pretty/TB3222_Castellated_M1p4_17x17mm.kicad_mod) | [Castellated + M1.4](hardware/easyeda/TB3222_Castellated_M1p4_17x17mm.efoo) |
 | M1.4, separate FPC / wire connection | [M1.4](hardware/kicad/TB3222.pretty/TB3222_M1p4_17x17mm.kicad_mod) | [M1.4](hardware/easyeda/TB3222_M1p4_17x17mm.efoo) |
+| Castellated + M1.4 + optical window | [LensSlot](hardware/kicad/TB3222.pretty/TB3222_Castellated_M1p4_LensSlot_17x17mm.kicad_mod) | [LensSlot](hardware/easyeda/TB3222_Castellated_M1p4_LensSlot_17x17mm.efoo) |
 
-These footprints mount a finished TB3222 module onto a host board. Their origin is the module body center. SMD lands are 2.2 × 1.6 mm. Suggested host mounting holes are Ø1.6 mm NPTH; the module's own holes are Ø1.5 mm. They contain no internal circuitry.
+These footprints mount a finished TB3222 module onto a host board. Their origin is the module body center. Pin 1 is a square 1.8 × 1.8 mm land; the remaining lands are oval, 2.2 × 1.6 mm. Suggested host mounting holes are Ø1.6 mm NPTH; the module's own holes are Ø1.5 mm. They contain no internal circuitry.
 
 For KiCad, add `hardware/kicad/TB3222.pretty` to the footprint library table. For EasyEDA, import the native `.efoo` footprint document into the professional edition and save it to your library. See [import notes](hardware/README.md) (Chinese).
 
@@ -78,4 +88,4 @@ Detailed guides currently use Chinese; the README is available in all three lang
 
 ## License
 
-Software, original documentation and external footprints are under [Apache-2.0](LICENSE), with third-party attribution in [NOTICE](NOTICE). This license does not cover undistributed internal hardware designs.
+Software, original documentation, symbols, devices and external footprints are under [Apache-2.0](LICENSE), with third-party attribution in [NOTICE](NOTICE). This license does not cover undistributed internal hardware designs.

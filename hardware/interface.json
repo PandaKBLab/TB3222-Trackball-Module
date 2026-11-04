@@ -10,5 +10,7 @@
   "fpc": {"positions":6,"pitch":0.5,"contact":"bottom contact","cable_thickness":0.3,"pin_order":"1 to 6, left to right in the specified sensor-face view"},
   "castellations": {"columns_x":[0.0,17.0],"pitch":2.54,"hole_diameter":0.9144,"module_pad_size":1.524,"top_to_bottom":[6,5,4,3,2,1]},
   "pins": [{"number":1,"signal":"SDIO","edge_y":14.85,"direction":"bidirectional"},{"number":2,"signal":"NCS","edge_y":12.31,"direction":"input, active low"},{"number":3,"signal":"MOTION","edge_y":9.77,"direction":"output, active low"},{"number":4,"signal":"SCLK","edge_y":7.23,"direction":"input"},{"number":5,"signal":"GND","edge_y":4.69,"direction":"ground"},{"number":6,"signal":"VCC","edge_y":2.15,"direction":"3.3 V supply"}],
-  "host_footprint": {"origin":"module body center","smd_pad_width":2.2,"smd_pad_height":1.6,"courtyard_width":20.0,"courtyard_height":18.0,"paste":"enabled on SMD pads; stencil aperture requires process review","lens_holes_in_host":false}
+  "optical_outline": {"description":"User-identified central rectangle in the current PCB; position guide, not an optical field-of-view specification", "center":[9.5541,8.6003], "width":2.1082, "height":5.1588, "silkscreen_width":0.15},
+  "host_window": {"center":[9.5541,8.6003],"width":3.0,"height":6.0,"corner_radius":0.5,"clearance_per_side_x":0.4459,"clearance_per_side_y":0.4206,"silkscreen_clearance":0.3,"type":"non-plated through cutout in host PCB only"},
+  "host_footprint": {"origin":"module body center","pin1_shape":"square","pin1_size":1.8,"other_pad_shape":"oval","smd_pad_width":2.2,"smd_pad_height":1.6,"courtyard_width":20.0,"courtyard_height":18.0,"paste":"enabled on SMD pads; stencil aperture requires process review","lens_holes_in_host":false}
 }

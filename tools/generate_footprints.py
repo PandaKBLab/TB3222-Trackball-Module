@@ -10,9 +10,10 @@ import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = json.loads((ROOT / 'hardware/interface.json').read_text(encoding='utf-8'))
-VARIANTS = [('TB3222_Castellated_17x17mm', True, False),
-            ('TB3222_Castellated_M1p4_17x17mm', True, True),
-            ('TB3222_M1p4_17x17mm', False, True)]
+VARIANTS = [('TB3222_Castellated_17x17mm', True, False, False),
+            ('TB3222_Castellated_M1p4_17x17mm', True, True, False),
+            ('TB3222_M1p4_17x17mm', False, True, False),
+            ('TB3222_Castellated_M1p4_LensSlot_17x17mm', True, True, True)]
 
 def mm(v):
     return round(v / 0.0254, 6)
@@ -20,7 +21,7 @@ def mm(v):
 def uid(name):
     return uuid.uuid5(uuid.NAMESPACE_URL, 'https://github.com/PandaKBLab/TB3222-Trackball-Module/' + name).hex[:16]
 
-def kicad(name, pads, holes):
+def kicad(name, pads, holes, slot=False):
     lines = [f'(footprint "{name}"', '  (version 20241229)', '  (generator "tb3222_public_interface")',
              '  (layer "F.Cu")',
              '  (descr "TB3222 PAW3222LU-TJDU external module; sensor face up, FPC at bottom; PCB 1mm")',
@@ -43,15 +44,31 @@ def kicad(name, pads, holes):
         for p in DATA['pins']:
             y = round(p['edge_y'] - 8.5, 2)
             for x in [-8.5, 8.5]:
-                lines.append(f'  (pad "{p["number"]}" smd rect (at {x} {y}) (size 2.2 1.6) (layers "F.Cu" "F.Paste" "F.Mask") (solder_mask_margin 0.05))')
+                shape='rect' if p['number']==1 else 'oval'
+                size='1.8 1.8' if p['number']==1 else '2.2 1.6'
+                lines.append(f'  (pad "{p["number"]}" smd {shape} (at {x} {y}) (size {size}) (layers "F.Cu" "F.Paste" "F.Mask") (solder_mask_margin 0.05))')
                 tx = -6.5 if x < 0 else 6.5
                 lines.append(f'  (fp_text user "{p["number"]}:{p["signal"]}" (at {tx} {y}) (layer "F.Fab") (effects (font (size 0.6 0.6) (thickness 0.09))))')
     if holes:
         for x,y in DATA['mounting']['centers']:
             lines.append(f'  (pad "" np_thru_hole circle (at {x-8.5} {y-8.5}) (size 1.6 1.6) (drill 1.6) (layers "*.Cu" "*.Mask"))')
+    opt=DATA['optical_outline'];cx,cy=[v-8.5 for v in opt['center']]
+    def rect(layer,width,height,stroke=.15):
+        lines.append(f'  (fp_rect (start {cx-width/2:.6f} {cy-height/2:.6f}) (end {cx+width/2:.6f} {cy+height/2:.6f}) (stroke (width {stroke}) (type default)) (fill none) (layer "{layer}"))')
+    rect('F.Fab',opt['width'],opt['height'],.1)
+    rect('F.SilkS',3.6 if slot else opt['width'],6.6 if slot else opt['height'])
+    label='LENS SLOT' if slot else 'LENS'
+    lines.append(f'  (fp_text user "{label}" (at {cx:.4f} {cy-(4.0 if slot else 3.2):.4f}) (layer "F.SilkS") (effects (font (size 0.65 0.65) (thickness 0.1))))')
+    if slot:
+        win=DATA['host_window'];hw=win['width']/2;hh=win['height']/2;r=win['corner_radius']
+        for a,b in [((cx-hw+r,cy-hh),(cx+hw-r,cy-hh)),((cx+hw,cy-hh+r),(cx+hw,cy+hh-r)),((cx+hw-r,cy+hh),(cx-hw+r,cy+hh)),((cx-hw,cy+hh-r),(cx-hw,cy-hh+r))]:
+            lines.append(f'  (fp_line (start {a[0]:.6f} {a[1]:.6f}) (end {b[0]:.6f} {b[1]:.6f}) (stroke (width 0.05) (type default)) (layer "Edge.Cuts"))')
+        q=r/math.sqrt(2)
+        for a,m,b in [((cx+hw-r,cy-hh),(cx+hw-r+q,cy-hh+r-q),(cx+hw,cy-hh+r)),((cx+hw,cy+hh-r),(cx+hw-r+q,cy+hh-r+q),(cx+hw-r,cy+hh)),((cx-hw+r,cy+hh),(cx-hw+r-q,cy+hh-r+q),(cx-hw,cy+hh-r)),((cx-hw,cy-hh+r),(cx-hw+r-q,cy-hh+r-q),(cx-hw+r,cy-hh))]:
+            lines.append(f'  (fp_arc (start {a[0]:.6f} {a[1]:.6f}) (mid {m[0]:.6f} {m[1]:.6f}) (end {b[0]:.6f} {b[1]:.6f}) (stroke (width 0.05) (type default)) (layer "Edge.Cuts"))')
     return '\n'.join(lines + [')',''])
 
-def easyeda(name, pads, holes):
+def easyeda(name, pads, holes, slot=False):
     client = uid(name + '/client')
     seq = 0
     lines = []
@@ -94,21 +111,55 @@ def easyeda(name, pads, holes):
         poly(3,[(-10.2,6.05),(-10.2,6.65),(-9.9,6.35),(-10.2,6.05)],0.12)
         for p in DATA['pins']:
             for x in [-8.5,8.5]:
-                record('PAD',{'groupId':0,'netName':'','layerId':1,'num':str(p['number']),'centerX':mm(x),'centerY':mm(8.5-p['edge_y']),'padAngle':0,'hole':None,'defaultPad':{'padType':'RECT','width':mm(2.2),'height':mm(1.6),'radius':0},'specialPad':[],'padOffsetX':0,'padOffsetY':0,'relativeAngle':0,'plated':True,'padType':'NORMAL','topSolderExpansion':mm(0.05),'bottomSolderExpansion':mm(0.05),'topPasteExpansion':0,'bottomPasteExpansion':0,'locked':False,'zIndex':seq,'connectMode':None,'spokeSpace':None,'spokeWidth':None,'spokeAngle':None,'padLen':0})
+                shape='RECT' if p['number']==1 else 'OVAL'
+                width=height=1.8
+                if p['number']!=1:width,height=2.2,1.6
+                record('PAD',{'groupId':0,'netName':'','layerId':1,'num':str(p['number']),'centerX':mm(x),'centerY':mm(8.5-p['edge_y']),'padAngle':0,'hole':None,'defaultPad':{'padType':shape,'width':mm(width),'height':mm(height),'radius':0},'specialPad':[],'padOffsetX':0,'padOffsetY':0,'relativeAngle':0,'plated':True,'padType':'NORMAL','topSolderExpansion':mm(0.05),'bottomSolderExpansion':mm(0.05),'topPasteExpansion':0,'bottomPasteExpansion':0,'locked':False,'zIndex':seq,'connectMode':None,'spokeSpace':None,'spokeWidth':None,'spokeAngle':None,'padLen':0})
     if holes:
         for x,y in DATA['mounting']['centers']:
             record('FILL',{'groupId':0,'netName':'','layerId':12,'width':0,'fillStyle':'SOLID','path':[['CIRCLE',mm(x-8.5),mm(8.5-y),mm(0.8)]],'locked':False,'zIndex':seq,'isBridgingCopper':False,'networkList':[],'refs':[]})
+    opt=DATA['optical_outline'];cx,cy=[v-8.5 for v in opt['center']]
+    def outline(layer,width,height):
+        poly(layer,[(cx-width/2,cy-height/2),(cx+width/2,cy-height/2),(cx+width/2,cy+height/2),(cx-width/2,cy+height/2),(cx-width/2,cy-height/2)],.15)
+    outline(48,opt['width'],opt['height'])
+    outline(3,3.6 if slot else opt['width'],6.6 if slot else opt['height'])
+    if slot:
+        win=DATA['host_window']
+        record('FILL',{'groupId':0,'netName':'','layerId':12,'width':1,'fillStyle':'SOLID','path':[['R',mm(cx-win['width']/2),mm(-(cy-win['height']/2)),mm(win['width']),mm(win['height']),0,mm(win['corner_radius'])]],'locked':False,'zIndex':seq,'isBridgingCopper':False,'networkList':[],'refs':[]})
     for key,value in [('Footprint',name),('Designator','U?')]:
         record('ATTR',{'groupId':0,'parentId':'','layerId':3,'x':None,'y':None,'key':key,'value':value,'keyVisible':False,'valueVisible':False,'fontFamily':'default','fontSize':mm(1),'strokeWidth':mm(0.15),'bold':False,'italic':False,'origin':'LEFT_BOTTOM','angle':0,'reverse':False,'expansion':0,'mirror':False,'locked':False,'zIndex':seq})
     return '\n'.join(lines).removesuffix('|')
+
+def kicad_symbols():
+    lines=['(kicad_symbol_lib (version 20241209) (generator "tb3222_public_interface")']
+    for name,pads,holes,slot in VARIANTS:
+        lines += [f'  (symbol "{name}" (pin_names (offset 0.508)) (exclude_from_sim no) (in_bom yes) (on_board yes)',
+                  '    (property "Reference" "U" (at 0 11.43 0) (effects (font (size 1.27 1.27))))',
+                  '    (property "Value" "TB3222" (at 0 -11.43 0) (effects (font (size 1.27 1.27))))',
+                  f'    (property "Footprint" "TB3222:{name}" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))',
+                  '    (property "Datasheet" "https://github.com/PandaKBLab/TB3222-Trackball-Module" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))',
+                  '    (property "Sensor" "PAW3222LU-TJDU" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))',
+                  f'    (symbol "{name}_0_1"',
+                  '      (rectangle (start -6.35 8.89) (end 6.35 -8.89) (stroke (width 0.254) (type default)) (fill (type background)))',
+                  '      (text "TB3222" (at 0 7.366 0) (effects (font (size 1.27 1.27))))',
+                  f'      (text "{"PAW3222LU-TJDU" if pads else "FPC / MECHANICAL"}" (at 0 -7.366 0) (effects (font (size 0.889 0.889))))',
+                  '    )']
+        if pads:
+            lines.append(f'    (symbol "{name}_1_1"')
+            for num,signal,x,y,angle,typ in [(4,'SCLK',-10.16,5.08,0,'input'),(1,'SDIO',-10.16,0,0,'bidirectional'),(2,'NCS',-10.16,-5.08,0,'input'),(6,'VCC',10.16,5.08,180,'power_in'),(3,'MOTION',10.16,0,180,'output'),(5,'GND',10.16,-5.08,180,'power_in')]:
+                lines.append(f'      (pin {typ} line (at {x} {y} {angle}) (length 3.81) (name "{signal}" (effects (font (size 1.27 1.27)))) (number "{num}" (effects (font (size 1.27 1.27)))))')
+            lines.append('    )')
+        lines.append('  )')
+    return '\n'.join(lines+[')',''])
 
 def main():
     kd=ROOT/'hardware/kicad/TB3222.pretty'
     ed=ROOT/'hardware/easyeda'
     kd.mkdir(parents=True,exist_ok=True);ed.mkdir(parents=True,exist_ok=True)
-    for name,pads,holes in VARIANTS:
-        (kd/(name+'.kicad_mod')).write_text(kicad(name,pads,holes),encoding='utf-8',newline='\n')
-        (ed/(name+'.efoo')).write_text(easyeda(name,pads,holes),encoding='utf-8',newline='\n')
-    print('Generated 3 KiCad and 3 EasyEDA external module footprints.')
+    for name,pads,holes,slot in VARIANTS:
+        (kd/(name+'.kicad_mod')).write_text(kicad(name,pads,holes,slot),encoding='utf-8',newline='\n')
+        (ed/(name+'.efoo')).write_text(easyeda(name,pads,holes,slot),encoding='utf-8',newline='\n')
+    (ROOT/'hardware/kicad/TB3222.kicad_sym').write_text(kicad_symbols(),encoding='utf-8',newline='\n')
+    print('Generated 4 KiCad and 4 EasyEDA external module footprints.')
 
 if __name__=='__main__': main()
