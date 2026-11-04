@@ -17,7 +17,7 @@
  * @brief Set resolution on a paw32xx device
  *
  * @param dev paw32xx device.
- * @param res_cpi CPI resolution, 200 to 3200.
+ * @param res_cpi CPI resolution, 608 to 4826; use multiples of 38.
  */
 int paw32xx_set_resolution(const struct device *dev, uint16_t res_cpi);
 

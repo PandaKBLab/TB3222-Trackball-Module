@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="900" viewBox="0 0 1280 900">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10" fill="none" stroke="#31819d" stroke-width="1.5"/></marker><clipPath id="board"><rect x="110" y="160" width="510" height="510" rx="30"/></clipPath></defs>
+<rect width="1280" height="900" fill="#eef4f8"/>
+<g font-family="Arial,Microsoft YaHei,sans-serif" fill="#17384b">
+<text x="55" y="62" font-size="33" font-weight="700">TB3222 · Interface &amp; Mechanical Outline</text>
+<text x="55" y="98" font-size="20" fill="#607d8b">PAW3222LU-TJDU · 3.3 V supply / logic · dimensions in mm</text>
+<path d="M55 120 H1225" stroke="#c9dae4"/>
+
+<path d="M110 143 L620 143" stroke="#31819d" fill="none" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="365" y="136" font-size="18" fill="#31819d" text-anchor="middle" font-weight="700">17.0</text>
+<path d="M110 147 V160 M620 147 V160 M72 160 H105 M72 670 H105" stroke="#90adbd"/>
+<path d="M77 160 L77 670" stroke="#31819d" fill="none" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="53" y="420" font-size="18" fill="#31819d" text-anchor="middle" font-weight="700">17.0</text>
+<rect x="110" y="160" width="510" height="510" rx="30" fill="#205d86" stroke="#88aabd" stroke-width="1.5"/>
+<text x="365" y="192" font-size="15" fill="#e8f5fc" text-anchor="middle" font-weight="700">SENSOR FACE / FPC AT BOTTOM</text>
+<text x="365" y="369" font-size="31" fill="#dcebf4" text-anchor="middle" font-weight="700">TB3222</text>
+<text x="365" y="397" font-size="12" fill="#b7d3e4" text-anchor="middle" font-weight="400">EXTERNAL INTERFACE ONLY</text>
+<circle cx="200.0" cy="250.0" r="26" fill="#b3c6d0"/><circle cx="200.0" cy="250.0" r="22.5" fill="#eef4f8"/>
+<circle cx="530.0" cy="250.0" r="26" fill="#b3c6d0"/><circle cx="530.0" cy="250.0" r="22.5" fill="#eef4f8"/>
+<circle cx="200.0" cy="580.0" r="26" fill="#b3c6d0"/><circle cx="200.0" cy="580.0" r="22.5" fill="#eef4f8"/>
+<circle cx="530.0" cy="580.0" r="26" fill="#b3c6d0"/><circle cx="530.0" cy="580.0" r="22.5" fill="#eef4f8"/>
+<text x="200" y="283" font-size="13" fill="#cce5f4" text-anchor="middle" font-weight="400">M1.4</text>
+<path d="M200 218 L530 218" stroke="#d2e8f3" fill="none" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="365" y="211" font-size="18" fill="#d2e8f3" text-anchor="middle" font-weight="700">11.0 centers</text>
+<path d="M200 222 V227 M530 222 V227" stroke="#89b8d0"/>
+<rect x="91" y="582.64" width="38" height="45.72" fill="#dab569" clip-path="url(#board)"/>
+<circle cx="110" cy="605.5" r="13.716" fill="#eef4f8"/>
+<text x="141" y="610.5" font-size="14" fill="#ffffff" text-anchor="start" font-weight="400">SDIO</text>
+<rect x="601" y="582.64" width="38" height="45.72" fill="#dab569" clip-path="url(#board)"/>
+<circle cx="620" cy="605.5" r="13.716" fill="#eef4f8"/>
+<text x="589" y="610.5" font-size="14" fill="#ffffff" text-anchor="end" font-weight="400">SDIO</text>
+<rect x="91" y="506.43999999999994" width="38" height="45.72" fill="#dab569" clip-path="url(#board)"/>
+<circle cx="110" cy="529.3" r="13.716" fill="#eef4f8"/>
+<text x="141" y="534.3" font-size="14" fill="#ffffff" text-anchor="start" font-weight="400">NCS</text>
+<rect x="601" y="506.43999999999994" width="38" height="45.72" fill="#dab569" clip-path="url(#board)"/>
+<circle cx="620" cy="529.3" r="13.716" fill="#eef4f8"/>
+<text x="589" y="534.3" font-size="14" fill="#ffffff" text-anchor="end" font-weight="400">NCS</text>
+<rect x="91" y="430.23999999999995" width="38" height="45.72" fill="#dab569" clip-path="url(#board)"/>
+<circle cx="110" cy="453.09999999999997" r="13.716" fill="#eef4f8"/>
+<text x="141" y="458.09999999999997" font-size="14" fill="#ffffff" text-anchor="start" font-weight="400">MOTION</text>
+<rect x="601" y="430.23999999999995" width="38" height="45.72" fill="#dab569" clip-path="url(#board)"/>
+<circle cx="620" cy="453.09999999999997" r="13.716" fill="#eef4f8"/>
+<text x="589" y="458.09999999999997" font-size="14" fill="#ffffff" text-anchor="end" font-weight="400">MOTION</text>
+<rect x="91" y="354.03999999999996" width="38" height="45.72" fill="#dab569" clip-path="url(#board)"/>
+<circle cx="110" cy="376.9" r="13.716" fill="#eef4f8"/>
+<text x="141" y="381.9" font-size="14" fill="#ffffff" text-anchor="start" font-weight="400">SCLK</text>
+<rect x="601" y="354.03999999999996" width="38" height="45.72" fill="#dab569" clip-path="url(#board)"/>
+<circle cx="620" cy="376.9" r="13.716" fill="#eef4f8"/>
+<text x="589" y="381.9" font-size="14" fill="#ffffff" text-anchor="end" font-weight="400">SCLK</text>
+<rect x="91" y="277.84000000000003" width="38" height="45.72" fill="#dab569" clip-path="url(#board)"/>
+<circle cx="110" cy="300.70000000000005" r="13.716" fill="#eef4f8"/>
+<text x="141" y="305.70000000000005" font-size="14" fill="#ffffff" text-anchor="start" font-weight="400">GND</text>
+<rect x="601" y="277.84000000000003" width="38" height="45.72" fill="#dab569" clip-path="url(#board)"/>
+<circle cx="620" cy="300.70000000000005" r="13.716" fill="#eef4f8"/>
+<text x="589" y="305.70000000000005" font-size="14" fill="#ffffff" text-anchor="end" font-weight="400">GND</text>
+<rect x="91" y="201.64" width="38" height="45.72" fill="#dab569" clip-path="url(#board)"/>
+<circle cx="110" cy="224.5" r="13.716" fill="#eef4f8"/>
+<text x="141" y="229.5" font-size="14" fill="#ffffff" text-anchor="start" font-weight="400">VCC</text>
+<rect x="601" y="201.64" width="38" height="45.72" fill="#dab569" clip-path="url(#board)"/>
+<circle cx="620" cy="224.5" r="13.716" fill="#eef4f8"/>
+<text x="589" y="229.5" font-size="14" fill="#ffffff" text-anchor="end" font-weight="400">VCC</text>
+<circle cx="259.790" cy="496.780" r="21.75" fill="#eef4f8" stroke="#e7a052" stroke-width="2"/>
+<text x="259.79" y="466.03000000000003" font-size="14" fill="#f5d6ae" text-anchor="middle" font-weight="700">L1</text>
+<circle cx="469.340" cy="496.780" r="30.0" fill="#eef4f8" stroke="#e7a052" stroke-width="2"/>
+<text x="469.34" y="457.78000000000003" font-size="14" fill="#f5d6ae" text-anchor="middle" font-weight="700">L2</text>
+<circle cx="469.340" cy="334.480" r="21.75" fill="#eef4f8" stroke="#e7a052" stroke-width="2"/>
+<text x="469.34" y="303.73" font-size="14" fill="#f5d6ae" text-anchor="middle" font-weight="700">L3</text>
+<rect x="293" y="596" width="144" height="58" rx="3" fill="#d4e3ec" stroke="#c6ac75"/>
+<text x="365" y="617" font-size="14" fill="#17384b" text-anchor="middle" font-weight="700">6P FPC</text>
+<rect x="323.5" y="630" width="8" height="22" fill="#d5ad5e"/>
+<rect x="338.5" y="630" width="8" height="22" fill="#d5ad5e"/>
+<rect x="353.5" y="630" width="8" height="22" fill="#d5ad5e"/>
+<rect x="368.5" y="630" width="8" height="22" fill="#d5ad5e"/>
+<rect x="383.5" y="630" width="8" height="22" fill="#d5ad5e"/>
+<rect x="398.5" y="630" width="8" height="22" fill="#d5ad5e"/>
+<text x="321" y="665" font-size="12" fill="#f6e6c8" text-anchor="start" font-weight="400">1</text>
+<text x="410" y="665" font-size="12" fill="#f6e6c8" text-anchor="start" font-weight="400">6</text>
+<text x="365" y="708" font-size="17" fill="#3e687e" text-anchor="middle" font-weight="400">View: sensor face; FPC connector at bottom</text>
+<text x="365" y="735" font-size="17" fill="#3e687e" text-anchor="middle" font-weight="400">Body corners R1 · mounting holes: 4 × Ø1.5</text>
+<rect x="695" y="150" width="530" height="620" rx="14" fill="#fff" stroke="#d8e5ec"/>
+<text x="725" y="188" font-size="21" fill="#17384b" text-anchor="start" font-weight="700">FPC / FOOTPRINT PIN MAP</text>
+<text x="725" y="215" font-size="16" fill="#617d8d" text-anchor="start" font-weight="400">FPC pads 1 → 6, left to right in this view</text>
+<text x="735" y="250" font-size="18" fill="#3084a2" text-anchor="start" font-weight="700">1</text>
+<text x="785" y="250" font-size="18" fill="#17384b" text-anchor="start" font-weight="700">SDIO</text>
+<text x="905" y="250" font-size="16" fill="#617d8d" text-anchor="start" font-weight="400">bidirectional data</text>
+<path d="M725 262 H1195" stroke="#edf2f5"/>
+<text x="735" y="288" font-size="18" fill="#3084a2" text-anchor="start" font-weight="700">2</text>
+<text x="785" y="288" font-size="18" fill="#17384b" text-anchor="start" font-weight="700">NCS</text>
+<text x="905" y="288" font-size="16" fill="#617d8d" text-anchor="start" font-weight="400">chip select, active low</text>
+<path d="M725 300 H1195" stroke="#edf2f5"/>
+<text x="735" y="326" font-size="18" fill="#3084a2" text-anchor="start" font-weight="700">3</text>
+<text x="785" y="326" font-size="18" fill="#17384b" text-anchor="start" font-weight="700">MOTION</text>
+<text x="905" y="326" font-size="16" fill="#617d8d" text-anchor="start" font-weight="400">motion output, active low</text>
+<path d="M725 338 H1195" stroke="#edf2f5"/>
+<text x="735" y="364" font-size="18" fill="#3084a2" text-anchor="start" font-weight="700">4</text>
+<text x="785" y="364" font-size="18" fill="#17384b" text-anchor="start" font-weight="700">SCLK</text>
+<text x="905" y="364" font-size="16" fill="#617d8d" text-anchor="start" font-weight="400">clock input</text>
+<path d="M725 376 H1195" stroke="#edf2f5"/>
+<text x="735" y="402" font-size="18" fill="#3084a2" text-anchor="start" font-weight="700">5</text>
+<text x="785" y="402" font-size="18" fill="#17384b" text-anchor="start" font-weight="700">GND</text>
+<text x="905" y="402" font-size="16" fill="#617d8d" text-anchor="start" font-weight="400">ground</text>
+<path d="M725 414 H1195" stroke="#edf2f5"/>
+<text x="735" y="440" font-size="18" fill="#3084a2" text-anchor="start" font-weight="700">6</text>
+<text x="785" y="440" font-size="18" fill="#17384b" text-anchor="start" font-weight="700">VCC</text>
+<text x="905" y="440" font-size="16" fill="#617d8d" text-anchor="start" font-weight="400">3.3 V supply</text>
+<path d="M725 452 H1195" stroke="#edf2f5"/>
+<text x="725" y="510" font-size="20" fill="#17384b" text-anchor="start" font-weight="700">LENS MOUNTING HOLES</text>
+<text x="725" y="539" font-size="16" fill="#617d8d" text-anchor="start" font-weight="400">Original matching lens for PAW3222LU-TJDU</text>
+<text x="725" y="569" font-size="17" fill="#17384b" text-anchor="start" font-weight="400">L1:  (4.993, 11.226)   Ø1.45</text>
+<text x="725" y="597" font-size="17" fill="#17384b" text-anchor="start" font-weight="400">L2:  (11.978, 11.226)   Ø2.00</text>
+<text x="725" y="625" font-size="17" fill="#17384b" text-anchor="start" font-weight="400">L3:  (11.978, 5.816)   Ø1.45</text>
+<path d="M725 653 H1195" stroke="#d8e5ec"/>
+<text x="725" y="683" font-size="20" fill="#17384b" text-anchor="start" font-weight="700">PCB THICKNESS: 1.0 mm</text>
+<rect x="725" y="707" width="225" height="13" rx="2" fill="#205d86"/>
+<text x="972" y="720" font-size="16" fill="#617d8d" text-anchor="start" font-weight="400">PCB only</text>
+<text x="725" y="750" font-size="15" fill="#617d8d" text-anchor="start" font-weight="400">Not assembled height; no ball/bracket dimensions</text>
+<text x="55" y="810" font-size="19" fill="#17384b" text-anchor="start" font-weight="400">Half-hole pitch: 2.54 · FPC: 6P / 0.5 pitch / bottom contact / 0.3 cable</text>
+<text x="55" y="842" font-size="17" fill="#617d8d" text-anchor="start" font-weight="400">Lens-hole positions are board coordinates, not a tolerance specification.</text>
+<text x="55" y="872" font-size="17" fill="#617d8d" text-anchor="start" font-weight="400">Host-board footprints require clearance review for lens posts and underside parts.</text>
+<text x="1225" y="872" font-size="16" fill="#31819d" text-anchor="end" font-weight="700">PandaKBLab</text>
+</g></svg>

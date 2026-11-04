@@ -1,0 +1,18 @@
+name: Interface package checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check documentation, footprint geometry and package scope
+        run: python3 tools/check_package.py
+      - name: Check reproducible footprint generation
+        run: |
+          python3 tools/generate_footprints.py
+          git diff --exit-code -- hardware

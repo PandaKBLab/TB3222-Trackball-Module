@@ -1,0 +1,14 @@
+{
+  "module": "TB3222",
+  "sensor": "PAW3222LU-TJDU",
+  "units": "mm",
+  "view": "sensor face, FPC connector at bottom; x right, y down from top left",
+  "body": {"width": 17.0, "height": 17.0, "corner_radius": 1.0, "pcb_thickness": 1.0},
+  "electrical": {"supply_v": 3.3, "logic_v": 3.3, "five_v_tolerant": false},
+  "mounting": {"module_hole_diameter": 1.5, "screw": "M1.4", "host_hole_diameter": 1.6, "centers": [[3.0,3.0],[14.0,3.0],[3.0,14.0],[14.0,14.0]]},
+  "lens": {"description": "Original lens supplied for PAW3222LU-TJDU; mechanical hole pattern only", "height": null, "ball_diameter": null, "holes": [{"id":"L1","center":[4.993,11.226],"diameter":1.45},{"id":"L2","center":[11.978,11.226],"diameter":2.0},{"id":"L3","center":[11.978,5.816],"diameter":1.45}]},
+  "fpc": {"positions":6,"pitch":0.5,"contact":"bottom contact","cable_thickness":0.3,"pin_order":"1 to 6, left to right in the specified sensor-face view"},
+  "castellations": {"columns_x":[0.0,17.0],"pitch":2.54,"hole_diameter":0.9144,"module_pad_size":1.524,"top_to_bottom":[6,5,4,3,2,1]},
+  "pins": [{"number":1,"signal":"SDIO","edge_y":14.85,"direction":"bidirectional"},{"number":2,"signal":"NCS","edge_y":12.31,"direction":"input, active low"},{"number":3,"signal":"MOTION","edge_y":9.77,"direction":"output, active low"},{"number":4,"signal":"SCLK","edge_y":7.23,"direction":"input"},{"number":5,"signal":"GND","edge_y":4.69,"direction":"ground"},{"number":6,"signal":"VCC","edge_y":2.15,"direction":"3.3 V supply"}],
+  "host_footprint": {"origin":"module body center","smd_pad_width":2.2,"smd_pad_height":1.6,"courtyard_width":20.0,"courtyard_height":18.0,"paste":"enabled on SMD pads; stencil aperture requires process review","lens_holes_in_host":false}
+}
