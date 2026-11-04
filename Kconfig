@@ -1,0 +1,8 @@
+
+menuconfig PAW3222
+    bool "TB3222 / PixArt PAW3222LU-TJDU optical sensor"
+    depends on GPIO && INPUT
+    select SPI
+    help
+      Enable the PAW3222LU-TJDU sensor used by the TB3222 trackball module.
+

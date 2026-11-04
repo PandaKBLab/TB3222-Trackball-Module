@@ -1,0 +1,23 @@
+TB3222 Trackball Module customer integration package
+Copyright 2026 PandaKBLab
+
+Driver derived from sekigon-gonnoc/zmk-driver-paw3222:
+  https://github.com/sekigon-gonnoc/zmk-driver-paw3222
+  revision df652881be2520bde4f64ab6ca35e4c5708f4f9b
+
+Original driver copyright 2024 Google LLC.
+Upstream modifications copyright 2025 sekigon-gonnoc.
+Original Zephyr source:
+  https://github.com/zephyrproject-rtos/zephyr/blob/19c6240b6865bcb28e1d786d4dcadfb3a02067a0/drivers/input/input_paw32xx.c
+
+Integration changes: module naming, public header path, self-contained header,
+Kconfig dependency formatting, and PAW3222LU-TJDU identification in the binding.
+Runtime changes, if any, are recorded in docs/driver-provenance.md.
+
+Corne example keymap is derived from zmkfirmware/zmk at revision
+4dd95d7840eb3d5a3f59bb29fbf1ab054715ef85, app/boards/shields/corne/corne.keymap.
+Copyright 2020 The ZMK Contributors. SPDX-License-Identifier: MIT.
+Its MIT license text is included in LICENSES/MIT-ZMK.txt.
+
+This package contains customer integration materials and external module
+footprints only. It does not contain or license the internal hardware design.

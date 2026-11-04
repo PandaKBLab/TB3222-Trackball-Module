@@ -1,0 +1,7 @@
+name: zmk-driver-tb3222
+build:
+  cmake: .
+  kconfig: Kconfig
+  settings:
+    dts_root: .
+    board_root: .

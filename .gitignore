@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.DS_Store
+build/
+.west/
+*.epro
+*.epro2
+*.eprj3
+*.epcb
+*.epcb2
+*.esch
+*.esch2
+*Gerber*.zip
+*gerber*.zip

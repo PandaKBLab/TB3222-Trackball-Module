@@ -1,0 +1,5 @@
+/* SPDX-License-Identifier: Apache-2.0
+ * Left = central; the TB3222 is physically connected to the right half.
+ */
+#include "tb3222-split.dtsi"
+&tb3222_listener { status = "okay"; };

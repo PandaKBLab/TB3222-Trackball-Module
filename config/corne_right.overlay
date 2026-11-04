@@ -1,0 +1,4 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+#include "tb3222-split.dtsi"
+#include "tb3222-hardware.dtsi"
+&tb3222_split { device = <&tb3222>; };
