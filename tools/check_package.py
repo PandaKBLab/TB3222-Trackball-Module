@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 import re
 import zipfile
+import math
 
 ROOT=Path(__file__).resolve().parents[1]
 D=json.loads((ROOT/'hardware/interface.json').read_text(encoding='utf-8'))
@@ -36,6 +37,67 @@ def sexpr(text):
 
 def child(node,name):
     return next((x for x in node if isinstance(x,list) and x and x[0]==name),None)
+
+
+def native_loop(path):
+    def pt(x,y):return (float(x)*.0254,-float(y)*.0254)
+    a=pt(path[0],path[1]);result=[];i=2
+    while i<len(path):
+        command=path[i];i+=1
+        if command=='L':
+            b=pt(path[i],path[i+1]);i+=2;result.append(('line',a,b));a=b
+        elif command=='ARC':
+            angle=-float(path[i])*math.pi/180;b=pt(path[i+1],path[i+2]);i+=3
+            dx=b[0]-a[0];dy=b[1]-a[1];k=.5/math.tan(angle/2)
+            c=((a[0]+b[0])/2-dy*k,(a[1]+b[1])/2+dx*k)
+            rx=a[0]-c[0];ry=a[1]-c[1]
+            mid=(c[0]+rx*math.cos(angle/2)-ry*math.sin(angle/2),c[1]+rx*math.sin(angle/2)+ry*math.cos(angle/2))
+            result.append(('arc',a,mid,b));a=b
+        else:raise AssertionError('Unexpected native cutout command '+str(command))
+    require(math.dist(a,result[0][1])<.003,'Open native cutout')
+    return result
+
+def geometry_key(seg):
+    a=tuple(tuple(round(float(v),4) for v in p) for p in seg[1:])
+    return (seg[0],min(a,tuple(reversed(a))))
+
+def validate_cutouts(name,kd,records,design_b):
+    edge=[x for x in kd if isinstance(x,list) and x[0] in ['fp_line','fp_arc'] and child(x,'layer')[1]=='Edge.Cuts']
+    ksegs=[]
+    for e in edge:
+        pts=[tuple(map(float,child(e,t)[1:3])) for t in (['start','mid','end'] if e[0]=='fp_arc' else ['start','end'])]
+        require(math.dist(pts[0],pts[-1])>.001,f'{name}: zero length cut edge')
+        ksegs.append(('arc' if e[0]=='fp_arc' else 'line',*pts))
+    require(len(edge)==(24 if design_b else 12),f'{name}: cutout segment count')
+    endpoints=collections.Counter(tuple(round(float(v),5) for v in p) for s in ksegs for p in [s[1],s[-1]])
+    require(set(endpoints.values())=={2},f'{name}: non-closed/branched Edge.Cuts')
+    graph={p:set() for p in endpoints}
+    for s in ksegs:
+        a,b=[tuple(round(float(v),5) for v in p) for p in [s[1],s[-1]]];graph[a].add(b);graph[b].add(a)
+    remaining=set(graph);loops=[]
+    while remaining:
+        todo=[remaining.pop()];seen=set(todo)
+        while todo:
+            for p in graph[todo.pop()]:
+                if p in remaining:remaining.remove(p);seen.add(p);todo.append(p)
+        loops.append(seen)
+    require(len(loops)==(1 if design_b else 3),f'{name}: disconnected or merged cutout')
+    nh=[b for a,b in records if a['type']=='FILL' and b.get('layerId')==12 and b['path'][0][0]!='CIRCLE']
+    require(len(nh)==len(loops),f'{name}: native opening count')
+    nsegs=[s for h in nh for s in native_loop(h['path'][0])]
+    require(collections.Counter(map(geometry_key,ksegs))==collections.Counter(map(geometry_key,nsegs)),f'{name}: KiCad/EasyEDA cutout geometry mismatch')
+    if design_b:
+        points=[p for s in ksegs for p in s[1:]];xs=[p[0] for p in points];ys=[p[1] for p in points]
+        require(close(max(xs)-min(xs),9.5) and close(max(ys)-min(ys),15),f'{name}: B cutout envelope')
+        require(close(max(ys),8.9) and close(min(ys),-6.1),f'{name}: B FPC extension / top clearance')
+    else:
+        for post in D['lens']['holes']:
+            x,y=[v-8.5 for v in post['center']]
+            matches=[s for s in ksegs if s[0]=='arc' and abs(s[2][0]-x)<.003 and abs(s[2][1]-y)<post['host_slot_height']/2+.003]
+            require(len(matches)==2,f'{name}: A lens slot center')
+            require(close(max(s[2][1] for s in matches)-min(s[2][1] for s in matches),post['host_slot_height']),f'{name}: A slot height')
+            line_segments=[s for s in ksegs if s[0]=='line' and close(abs(s[1][0]-x),post['host_slot_width']/2) and close((s[1][1]+s[-1][1])/2,y)]
+            require(len(line_segments)==2,f'{name}: A slot width/location')
 
 def check():
     require(D['sensor']=='PAW3222LU-TJDU','Incorrect sensor model')
@@ -68,7 +130,7 @@ def check():
         allowed={'DOCHEAD','META','LAYER','ACTIVE_LAYER','CANVAS','POLY','PAD','FILL','ATTR'}
         require(all(a['type'] in allowed for a,b in records),f'{name}: internal circuit record detected')
         ep=[b for a,b in records if a['type']=='PAD'];eh=[b for a,b in records if a['type']=='FILL']
-        require((len(ep),len(eh))==(np,nh+int(slot)),f'{name}: EasyEDA counts')
+        require((len(ep),len(eh))==(np,nh+(1 if slot else 3)),f'{name}: EasyEDA counts')
         require(all(not b.get('netName') for a,b in records),f'{name}: native file must be netless')
         require(all(b['layerId'] in [3,48,49] for a,b in records if a['type']=='POLY'),f'{name}: unexpected copper geometry')
         if np:
@@ -85,22 +147,9 @@ def check():
             c=h['path'][0]
             if c[0]=='CIRCLE':
                 require(close(c[3]*.0254,.8) and close(abs(c[1])*.0254,5.5) and close(abs(c[2])*.0254,5.5),f'{name}: native host holes')
-            else:
-                require(slot and c[0]=='R',f'{name}: unexpected hole shape')
-                require(close(c[3]*.0254,3) and close(c[4]*.0254,6) and close(c[6]*.0254,.5),f'{name}: native window size/radius')
-                require(close((c[1]+c[3]/2)*.0254,D['host_window']['center'][0]-8.5) and close((c[2]-c[4]/2)*.0254,8.5-D['host_window']['center'][1]),f'{name}: native window position')
         edge=[x for x in kd if isinstance(x,list) and x[0] in ['fp_line','fp_arc'] and child(x,'layer')[1]=='Edge.Cuts']
-        require(len(edge)==(8 if slot else 0),f'{name}: closed optical cutout')
-        if slot:
-            endpoints=collections.Counter(tuple(round(float(v),6) for v in child(x,tag)[1:3]) for x in edge for tag in ['start','end'])
-            require(len(endpoints)==8 and set(endpoints.values())=={2},f'{name}: open or disconnected Edge.Cuts')
-            xs=[p[0] for p in endpoints];ys=[p[1] for p in endpoints]
-            require(close(max(xs)-min(xs),3) and close(max(ys)-min(ys),6),f'{name}: KiCad cutout dimensions')
-            require(close((max(xs)+min(xs))/2,D['host_window']['center'][0]-8.5) and close((max(ys)+min(ys))/2,D['host_window']['center'][1]-8.5),f'{name}: KiCad cutout position')
-        silk=[b for a,b in records if a['type']=='POLY' and b['layerId']==3][-1]['path']
-        coords=[float(v)*.0254 for v in silk if isinstance(v,(int,float))];xs=coords[::2];ys=coords[1::2]
-        require(close(max(xs)-min(xs),3.6 if slot else D['optical_outline']['width']) and close(max(ys)-min(ys),6.6 if slot else D['optical_outline']['height']),f'{name}: optical silkscreen outline')
-        result.append({'name':name,'smd_pads':np,'npth_host_holes':nh,'optical_window':slot})
+        validate_cutouts(name,kd,records,slot)
+        result.append({'name':name,'smd_pads':np,'npth_host_holes':nh,'design':'B' if slot else 'A','lens_post_slots':0 if slot else 3,'connected_clearance_openings':1 if slot else 3})
     check_devices(variants)
     files=[p for p in ROOT.rglob('*') if p.is_file() and '__pycache__' not in p.parts and '.git' not in p.parts]
     forbidden={'.eprj','.eprj2','.eprj3','.epro','.epro2','.epcb','.epcb2','.esch','.esch2','.gbr','.drl','.zip'}
@@ -139,14 +188,15 @@ def check_devices(variants):
     folder=ROOT/'hardware/easyeda'
     with zipfile.ZipFile(folder/'TB3222_Module_Library.elibz2') as z:
         names=z.namelist()
-        require(set(names)=={'device2.json','ProLib_4pcs_2026-11-04.elibu'},'Unexpected device archive contents')
+        require(len(names)==2 and 'device2.json' in names and sum(n.endswith('.elibu') for n in names)==1,'Unexpected device archive contents')
+        source_name=next(n for n in names if n.endswith('.elibu'))
         for name in names:require(z.read(name)==(folder/'library-source'/name).read_bytes(),'Archive does not match reviewable source')
         meta=json.loads(z.read('device2.json'))
         require([len(meta[g]) for g in ['devices','symbols','footprints']]==[4,2,4],'Native library object counts')
         require(not meta.get('panelLibs'),'Unexpected panel library')
         require({d['display_title'] for d in meta['devices'].values()}==expected_names,'Native device names')
         docs={};doc_types={};current=None
-        for line in z.read('ProLib_4pcs_2026-11-04.elibu').decode('utf-8').splitlines():
+        for line in z.read(source_name).decode('utf-8').splitlines():
             try:a,b=line.rstrip('|').split('||',1);a=json.loads(a);b=json.loads(b)
             except (ValueError,json.JSONDecodeError):continue
             if a['type']=='DOCHEAD':
@@ -180,7 +230,9 @@ def check_devices(variants):
             holes=[b for a,b in fprecs if a['type']=='FILL' and b.get('layerId')==12]
             expected=0 if d['display_title']=='TB3222_Castellated_17x17mm' else 4
             window=d['display_title'].find('LensSlot')>=0
-            require(len(holes)==expected+int(window),'Native associated cutouts')
+            require(len(holes)==expected+(1 if window else 3),'Native associated cutouts')
+            kd=sexpr((ROOT/'hardware/kicad/TB3222.pretty'/(d['display_title']+'.kicad_mod')).read_text())
+            validate_cutouts(d['display_title']+' associated',kd,fprecs,window)
 
 if __name__=='__main__':
     print(json.dumps(check(),ensure_ascii=False,indent=2))

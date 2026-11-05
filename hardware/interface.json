@@ -3,14 +3,196 @@
   "sensor": "PAW3222LU-TJDU",
   "units": "mm",
   "view": "sensor face, FPC connector at bottom; x right, y down from top left",
-  "body": {"width": 17.0, "height": 17.0, "corner_radius": 1.0, "pcb_thickness": 1.0},
-  "electrical": {"supply_v": 3.3, "logic_v": 3.3, "five_v_tolerant": false},
-  "mounting": {"module_hole_diameter": 1.5, "screw": "M1.4", "host_hole_diameter": 1.6, "centers": [[3.0,3.0],[14.0,3.0],[3.0,14.0],[14.0,14.0]]},
-  "lens": {"description": "Original lens supplied for PAW3222LU-TJDU; mechanical hole pattern only", "height": null, "ball_diameter": null, "holes": [{"id":"L1","center":[4.993,11.226],"diameter":1.45},{"id":"L2","center":[11.978,11.226],"diameter":2.0},{"id":"L3","center":[11.978,5.816],"diameter":1.45}]},
-  "fpc": {"positions":6,"pitch":0.5,"contact":"bottom contact","cable_thickness":0.3,"pin_order":"1 to 6, left to right in the specified sensor-face view"},
-  "castellations": {"columns_x":[0.0,17.0],"pitch":2.54,"hole_diameter":0.9144,"module_pad_size":1.524,"top_to_bottom":[6,5,4,3,2,1]},
-  "pins": [{"number":1,"signal":"SDIO","edge_y":14.85,"direction":"bidirectional"},{"number":2,"signal":"NCS","edge_y":12.31,"direction":"input, active low"},{"number":3,"signal":"MOTION","edge_y":9.77,"direction":"output, active low"},{"number":4,"signal":"SCLK","edge_y":7.23,"direction":"input"},{"number":5,"signal":"GND","edge_y":4.69,"direction":"ground"},{"number":6,"signal":"VCC","edge_y":2.15,"direction":"3.3 V supply"}],
-  "optical_outline": {"description":"User-identified central rectangle in the current PCB; position guide, not an optical field-of-view specification", "center":[9.5541,8.6003], "width":2.1082, "height":5.1588, "silkscreen_width":0.15},
-  "host_window": {"center":[9.5541,8.6003],"width":3.0,"height":6.0,"corner_radius":0.5,"clearance_per_side_x":0.4459,"clearance_per_side_y":0.4206,"silkscreen_clearance":0.3,"type":"non-plated through cutout in host PCB only"},
-  "host_footprint": {"origin":"module body center","pin1_shape":"square","pin1_size":1.8,"other_pad_shape":"oval","smd_pad_width":2.2,"smd_pad_height":1.6,"courtyard_width":20.0,"courtyard_height":18.0,"paste":"enabled on SMD pads; stencil aperture requires process review","lens_holes_in_host":false}
+  "body": {
+    "width": 17.0,
+    "height": 17.0,
+    "corner_radius": 1.0,
+    "pcb_thickness": 1.0
+  },
+  "electrical": {
+    "supply_v": 3.3,
+    "logic_v": 3.3,
+    "five_v_tolerant": false
+  },
+  "mounting": {
+    "module_hole_diameter": 1.5,
+    "screw": "M1.4",
+    "host_hole_diameter": 1.6,
+    "centers": [
+      [
+        3.0,
+        3.0
+      ],
+      [
+        14.0,
+        3.0
+      ],
+      [
+        3.0,
+        14.0
+      ],
+      [
+        14.0,
+        14.0
+      ]
+    ]
+  },
+  "lens": {
+    "description": "Original lens supplied for PAW3222LU-TJDU; mechanical hole pattern only",
+    "height": null,
+    "ball_diameter": null,
+    "holes": [
+      {
+        "id": "L1",
+        "center": [
+          4.993297,
+          11.225985
+        ],
+        "diameter": 1.45,
+        "host_slot_width": 2.0,
+        "host_slot_height": 2.4
+      },
+      {
+        "id": "L2",
+        "center": [
+          11.978297,
+          11.225985
+        ],
+        "diameter": 2.0,
+        "host_slot_width": 2.5,
+        "host_slot_height": 2.9
+      },
+      {
+        "id": "L3",
+        "center": [
+          11.978297,
+          5.815785
+        ],
+        "diameter": 1.45,
+        "host_slot_width": 2.0,
+        "host_slot_height": 2.4
+      }
+    ]
+  },
+  "fpc": {
+    "positions": 6,
+    "pitch": 0.5,
+    "contact": "bottom contact",
+    "cable_thickness": 0.3,
+    "pin_order": "1 to 6, left to right in the specified sensor-face view"
+  },
+  "castellations": {
+    "columns_x": [
+      0.0,
+      17.0
+    ],
+    "pitch": 2.54,
+    "hole_diameter": 0.9144,
+    "module_pad_size": 1.524,
+    "top_to_bottom": [
+      6,
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  "pins": [
+    {
+      "number": 1,
+      "signal": "SDIO",
+      "edge_y": 14.85,
+      "direction": "bidirectional"
+    },
+    {
+      "number": 2,
+      "signal": "NCS",
+      "edge_y": 12.31,
+      "direction": "input, active low"
+    },
+    {
+      "number": 3,
+      "signal": "MOTION",
+      "edge_y": 9.77,
+      "direction": "output, active low"
+    },
+    {
+      "number": 4,
+      "signal": "SCLK",
+      "edge_y": 7.23,
+      "direction": "input"
+    },
+    {
+      "number": 5,
+      "signal": "GND",
+      "edge_y": 4.69,
+      "direction": "ground"
+    },
+    {
+      "number": 6,
+      "signal": "VCC",
+      "edge_y": 2.15,
+      "direction": "3.3 V supply"
+    }
+  ],
+  "optical_outline": {
+    "description": "Large top-silkscreen rectangle identified on the original module PCB; positional reference, not optical field of view",
+    "center": [
+      8.493096,
+      8.533585
+    ],
+    "width": 8.9,
+    "height": 7.3,
+    "silkscreen_width": 0.15,
+    "normal_silkscreen_size": [
+      9.1,
+      7.5
+    ]
+  },
+  "host_window": {
+    "type": "B: one non-plated connected cutout in host PCB only",
+    "center": [
+      8.493096,
+      8.533585
+    ],
+    "width": 9.5,
+    "height": 7.9,
+    "corner_radius": 0.5,
+    "silkscreen_clearance": 0.3,
+    "top_zone_bounds": [
+      5.55,
+      2.4,
+      11.55,
+      5.4
+    ],
+    "fpc_zone_bounds": [
+      5.500699,
+      12.4,
+      11.500699,
+      17.4
+    ],
+    "fpc_extension_beyond_module": 0.4
+  },
+  "host_footprint": {
+    "origin": "module body center",
+    "pin1_shape": "square",
+    "pin1_size": 1.8,
+    "other_pad_shape": "oval",
+    "smd_pad_width": 2.2,
+    "smd_pad_height": 1.6,
+    "courtyard_width": 20.0,
+    "courtyard_height": 18.0,
+    "paste": "enabled on SMD pads; stencil aperture requires process review",
+    "lens_holes_in_host": true,
+    "design_A": "Three independent vertical oblong lens-post clearance slots; middle substrate remains",
+    "design_B": "One connected opening for lens, passive-component clearance zone and FPC connector",
+    "slot_silkscreen_clearance": 0.3,
+    "B_courtyard_bounds": [
+      -10,
+      -9,
+      10,
+      9.5
+    ]
+  }
 }

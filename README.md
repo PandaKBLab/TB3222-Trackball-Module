@@ -43,15 +43,17 @@ On both castellated edges, top to bottom is **VCC → GND → SCLK → MOTION �
 - **Castellated soldering:** use the host-board land pattern below. Check orientation, underside clearance and soldering conditions. Paste layers do not establish that the populated module is qualified for a second reflow cycle.
 - **Wires:** suitable for prototypes; provide mechanical support and strain relief.
 
-Regular footprints do not include an optical cutout; use the LensSlot variant for the host window. OEM lens mounting holes are not automatically drilled in the host. Check lens-post protrusion before placing another PCB below the module.
+**A** retains the central substrate and includes three lens-post clearance slots. **B / LensSlot** has one connected through opening for the lens, top passive-component clearance zone and bottom FPC connector. These cutouts belong to the host board; the module PCB is unchanged. Check the actual assembly height and FPC latch/cable space.
 
 ## Symbols, devices and host-board footprints
 
 Download the [complete EasyEDA device library](hardware/easyeda/TB3222_Module_Library.elibz2) or the [KiCad symbol library](hardware/kicad/TB3222.kicad_sym). The EasyEDA package includes **4 devices, 2 symbols and 4 associated footprints**. In the device browser, select your local library and search **TB3222**. For KiCad, register the symbol library and name the footprint library **TB3222**.
 
-Pin 1 is a **1.8 × 1.8 mm square**; pins 2–6 are **2.2 × 1.6 mm oval** lands. Pad centers and signal numbering are unchanged. The central optical reference rectangle is shown on silkscreen. The **LensSlot** variant adds a **3.0 × 6.0 mm through cutout, R0.5 corners**, allowing about **0.4 mm per side** around the current PCB's reference rectangle. Its silkscreen frame sits outside the cutout.
+Pin 1 is a **1.8 × 1.8 mm square**; pins 2–6 are **2.2 × 1.6 mm oval** lands. Pad centers and numbering are unchanged. **A:** two 2.0 × 2.4 mm and one 2.5 × 2.9 mm vertical oblong lens-post slots at the original three hole centers; the 9.10 × 7.50 mm reference silkscreen is interrupted around the slots. **B / LensSlot:** one connected opening with a 9.50 × 7.90 mm central lens zone, 6.0 × 3.0 mm top clearance zone and 6.0 × 5.0 mm FPC zone; rounded transitions are R0.5. The FPC cutout extends **0.4 mm beyond the module bottom projection**. Silkscreen is outside the openings.
 
 The FPC/M1.4-only variant is a **mechanical device with no electrical PCB pads**. Wire the FPC connector separately; it does not create six fictitious PCB pad connections. Coordinates use the sensor-face view. If mounting the module flipped, mirror the entire device, including the offset optical window.
+
+![A and B host-board clearance designs](docs/images/TB3222-AB-clearance.svg)
 
 ![CAD variants](docs/images/TB3222-cad-variants.svg)
 

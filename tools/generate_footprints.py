@@ -7,6 +7,7 @@ import json
 import math
 from pathlib import Path
 import uuid
+from clearance_geometry import cutouts, silk
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = json.loads((ROOT / 'hardware/interface.json').read_text(encoding='utf-8'))
@@ -21,10 +22,13 @@ def mm(v):
 def uid(name):
     return uuid.uuid5(uuid.NAMESPACE_URL, 'https://github.com/PandaKBLab/TB3222-Trackball-Module/' + name).hex[:16]
 
+def design_description(slot):
+    return 'TB3222 PAW3222LU-TJDU host footprint; '+('B: one connected lens/passive/FPC cutout, central 9.5x7.9 mm, R0.5, FPC extension 0.4 mm' if slot else 'A: three lens-post slots, 2x 2.0x2.4 mm and 1x 2.5x2.9 mm; central substrate retained')
+
 def kicad(name, pads, holes, slot=False):
     lines = [f'(footprint "{name}"', '  (version 20241229)', '  (generator "tb3222_public_interface")',
              '  (layer "F.Cu")',
-             '  (descr "TB3222 PAW3222LU-TJDU external module; sensor face up, FPC at bottom; PCB 1mm")',
+             f'  (descr "{design_description(slot)}; sensor face up, FPC at bottom; module PCB 1mm")',
              '  (tags "TB3222 PAW3222LU-TJDU trackball module")',
              '  (attr smd)' if pads else '  (attr through_hole)',
              '  (fp_text reference "REF**" (at 0 -10) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))',
@@ -34,11 +38,13 @@ def kicad(name, pads, holes, slot=False):
         lines.append(f'  (fp_line (start {a[0]} {a[1]}) (end {b[0]} {b[1]}) (stroke (width 0.1) (type default)) (layer "F.Fab"))')
     for start,mid,end in [((7.5,-8.5),(8.207107,-8.207107),(8.5,-7.5)),((8.5,7.5),(8.207107,8.207107),(7.5,8.5)),((-7.5,8.5),(-8.207107,8.207107),(-8.5,7.5)),((-8.5,-7.5),(-8.207107,-8.207107),(-7.5,-8.5))]:
         lines.append(f'  (fp_arc (start {start[0]} {start[1]}) (mid {mid[0]} {mid[1]}) (end {end[0]} {end[1]}) (stroke (width 0.1) (type default)) (layer "F.Fab"))')
-    lines += ['  (fp_rect (start -10 -9) (end 10 9) (stroke (width 0.05) (type default)) (fill none) (layer "F.CrtYd"))',
+    courtyard_bottom=9.5 if slot else 9
+    lines += [f'  (fp_rect (start -10 -9) (end 10 {courtyard_bottom}) (stroke (width 0.05) (type default)) (fill none) (layer "F.CrtYd"))',
               '  (fp_line (start -8 -8.8) (end 8 -8.8) (stroke (width 0.12) (type default)) (layer "F.SilkS"))',
-              '  (fp_line (start -8 8.8) (end 8 8.8) (stroke (width 0.12) (type default)) (layer "F.SilkS"))',
               '  (fp_text user "FPC / 1 -> 6" (at 0 7.4) (layer "F.Fab") (effects (font (size 0.7 0.7) (thickness 0.1))))',
               '  (fp_text user "SENSOR FACE UP" (at 0 0) (layer "F.Fab") (effects (font (size 0.7 0.7) (thickness 0.1))))']
+    bottom_ranges=[(-8,DATA['host_window']['fpc_zone_bounds'][0]-8.5-.36),(DATA['host_window']['fpc_zone_bounds'][2]-8.5+.36,8)] if slot else [(-8,8)]
+    for a,b in bottom_ranges:lines.append(f'  (fp_line (start {a:.6f} 8.8) (end {b:.6f} 8.8) (stroke (width 0.12) (type default)) (layer "F.SilkS"))')
     if pads:
         lines.append('  (fp_circle (center -10.3 6.35) (end -10.1 6.35) (stroke (width 0.12) (type default)) (fill solid) (layer "F.SilkS"))')
         for p in DATA['pins']:
@@ -56,16 +62,15 @@ def kicad(name, pads, holes, slot=False):
     def rect(layer,width,height,stroke=.15):
         lines.append(f'  (fp_rect (start {cx-width/2:.6f} {cy-height/2:.6f}) (end {cx+width/2:.6f} {cy+height/2:.6f}) (stroke (width {stroke}) (type default)) (fill none) (layer "{layer}"))')
     rect('F.Fab',opt['width'],opt['height'],.1)
-    rect('F.SilkS',3.6 if slot else opt['width'],6.6 if slot else opt['height'])
-    label='LENS SLOT' if slot else 'LENS'
-    lines.append(f'  (fp_text user "{label}" (at {cx:.4f} {cy-(4.0 if slot else 3.2):.4f}) (layer "F.SilkS") (effects (font (size 0.65 0.65) (thickness 0.1))))')
-    if slot:
-        win=DATA['host_window'];hw=win['width']/2;hh=win['height']/2;r=win['corner_radius']
-        for a,b in [((cx-hw+r,cy-hh),(cx+hw-r,cy-hh)),((cx+hw,cy-hh+r),(cx+hw,cy+hh-r)),((cx+hw-r,cy+hh),(cx-hw+r,cy+hh)),((cx-hw,cy+hh-r),(cx-hw,cy-hh+r))]:
-            lines.append(f'  (fp_line (start {a[0]:.6f} {a[1]:.6f}) (end {b[0]:.6f} {b[1]:.6f}) (stroke (width 0.05) (type default)) (layer "Edge.Cuts"))')
-        q=r/math.sqrt(2)
-        for a,m,b in [((cx+hw-r,cy-hh),(cx+hw-r+q,cy-hh+r-q),(cx+hw,cy-hh+r)),((cx+hw,cy+hh-r),(cx+hw-r+q,cy+hh-r+q),(cx+hw-r,cy+hh)),((cx-hw+r,cy+hh),(cx-hw+r-q,cy+hh-r+q),(cx-hw,cy+hh-r)),((cx-hw,cy-hh+r),(cx-hw+r-q,cy-hh+r-q),(cx-hw+r,cy-hh))]:
-            lines.append(f'  (fp_arc (start {a[0]:.6f} {a[1]:.6f}) (mid {m[0]:.6f} {m[1]:.6f}) (end {b[0]:.6f} {b[1]:.6f}) (stroke (width 0.05) (type default)) (layer "Edge.Cuts"))')
+    def emit_segments(segments,layer,stroke):
+        for seg in segments:
+            if seg[0]=='line':
+                a,b=seg[1:];points=f'(start {a[0]-8.5:.6f} {a[1]-8.5:.6f}) (end {b[0]-8.5:.6f} {b[1]-8.5:.6f})';typ='fp_line'
+            else:
+                a,m,b=seg[1:4];points=f'(start {a[0]-8.5:.6f} {a[1]-8.5:.6f}) (mid {m[0]-8.5:.6f} {m[1]-8.5:.6f}) (end {b[0]-8.5:.6f} {b[1]-8.5:.6f})';typ='fp_arc'
+            lines.append(f'  ({typ} {points} (stroke (width {stroke}) (type default)) (layer "{layer}"))')
+    emit_segments(silk(DATA,slot),'F.SilkS',.15)
+    for loop in cutouts(DATA,slot):emit_segments(loop,'Edge.Cuts',.05)
     return '\n'.join(lines + [')',''])
 
 def easyeda(name, pads, holes, slot=False):
@@ -80,7 +85,7 @@ def easyeda(name, pads, holes, slot=False):
             h.update(ticket=seq, id=key or uid(name + '/' + str(seq)), client=client)
         lines.append(json.dumps(h,separators=(',',':')) + '||' + json.dumps(body,separators=(',',':')) + '|')
     record('DOCHEAD', {'docType':'FOOTPRINT','client':client,'uuid':uid(name),'updateTime':1793779200000,'version':'1793779200000','editVersion':'4.1.93','user':{}})
-    record('META',{'title':name,'description':'TB3222 PAW3222LU-TJDU external module host footprint; sensor face up, FPC at bottom; PCB 1mm','tags':['TB3222','PAW3222LU-TJDU'],'source':''},'META')
+    record('META',{'title':name,'description':design_description(slot),'tags':['TB3222','PAW3222LU-TJDU'],'source':''},'META')
     layers = [(1,'TOP','Top Layer','#FF0000'),(2,'BOTTOM','Bottom Layer','#0000FF'),
               (3,'TOP_SILK','Top Silkscreen Layer','#FFCC00'),(4,'BOT_SILK','Bottom Silkscreen Layer','#66CC33'),
               (5,'TOP_SOLDER_MASK','Top Solder Mask Layer','#800080'),(6,'BOT_SOLDER_MASK','Bottom Solder Mask Layer','#AA00FF'),
@@ -104,9 +109,11 @@ def easyeda(name, pads, holes, slot=False):
             points.append((round(cx+math.cos(t),6),round(cy+math.sin(t),6)))
     points.append(points[0])
     poly(48,points)
-    poly(49,[(-10,-9),(10,-9),(10,9),(-10,9),(-10,-9)],0.05)
+    cb=9.5 if slot else 9
+    poly(49,[(-10,-9),(10,-9),(10,cb),(-10,cb),(-10,-9)],0.05)
     poly(3,[(-8,-8.8),(8,-8.8)],0.12)
-    poly(3,[(-8,8.8),(8,8.8)],0.12)
+    bottom_ranges=[(-8,DATA['host_window']['fpc_zone_bounds'][0]-8.5-.36),(DATA['host_window']['fpc_zone_bounds'][2]-8.5+.36,8)] if slot else [(-8,8)]
+    for a,b in bottom_ranges:poly(3,[(a,8.8),(b,8.8)],0.12)
     if pads:
         poly(3,[(-10.2,6.05),(-10.2,6.65),(-9.9,6.35),(-10.2,6.05)],0.12)
         for p in DATA['pins']:
@@ -122,10 +129,17 @@ def easyeda(name, pads, holes, slot=False):
     def outline(layer,width,height):
         poly(layer,[(cx-width/2,cy-height/2),(cx+width/2,cy-height/2),(cx+width/2,cy+height/2),(cx-width/2,cy+height/2),(cx-width/2,cy-height/2)],.15)
     outline(48,opt['width'],opt['height'])
-    outline(3,3.6 if slot else opt['width'],6.6 if slot else opt['height'])
-    if slot:
-        win=DATA['host_window']
-        record('FILL',{'groupId':0,'netName':'','layerId':12,'width':1,'fillStyle':'SOLID','path':[['R',mm(cx-win['width']/2),mm(-(cy-win['height']/2)),mm(win['width']),mm(win['height']),0,mm(win['corner_radius'])]],'locked':False,'zIndex':seq,'isBridgingCopper':False,'networkList':[],'refs':[]})
+    def native_path(segments):
+        def pt(p):return [mm(p[0]-8.5),mm(8.5-p[1])]
+        path=pt(segments[0][1])
+        for seg in segments:
+            if seg[0]=='line':path+=['L']+pt(seg[2])
+            else:path+=['ARC',-seg[4]]+pt(seg[3])
+        return path
+    for seg in silk(DATA,slot):
+        record('POLY',{'groupId':0,'netName':'','layerId':3,'width':mm(.15),'path':native_path([seg]),'locked':False,'zIndex':seq,'polyType':'NORMAL'})
+    for loop in cutouts(DATA,slot):
+        record('FILL',{'groupId':0,'netName':'','layerId':12,'width':0,'fillStyle':'SOLID','path':[native_path(loop)],'locked':False,'zIndex':seq,'isBridgingCopper':False,'networkList':[],'refs':[]})
     for key,value in [('Footprint',name),('Designator','U?')]:
         record('ATTR',{'groupId':0,'parentId':'','layerId':3,'x':None,'y':None,'key':key,'value':value,'keyVisible':False,'valueVisible':False,'fontFamily':'default','fontSize':mm(1),'strokeWidth':mm(0.15),'bold':False,'italic':False,'origin':'LEFT_BOTTOM','angle':0,'reverse':False,'expansion':0,'mirror':False,'locked':False,'zIndex':seq})
     return '\n'.join(lines).removesuffix('|')

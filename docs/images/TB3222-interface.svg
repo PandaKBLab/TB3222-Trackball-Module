@@ -13,10 +13,8 @@
 <text x="53" y="420" font-size="18" fill="#31819d" text-anchor="middle" font-weight="700">17.0</text>
 <rect x="110" y="160" width="510" height="510" rx="30" fill="#205d86" stroke="#88aabd" stroke-width="1.5"/>
 <text x="365" y="192" font-size="15" fill="#e8f5fc" text-anchor="middle" font-weight="700">SENSOR FACE / FPC AT BOTTOM</text>
-<text x="260" y="369" font-size="31" fill="#dcebf4" text-anchor="middle" font-weight="700">TB3222</text>
-<text x="260" y="397" font-size="12" fill="#b7d3e4" text-anchor="middle" font-weight="400">INTERFACE ONLY</text>
-<rect x="365.0" y="340.627" width="63.246" height="154.764" fill="none" stroke="#e7a052" stroke-width="2"/>
-<text x="396.623" y="328.627" font-size="12" fill="#f5d6ae" text-anchor="middle" font-weight="700">OPTICAL</text>
+<rect x="231.29287999999997" y="306.50755000000004" width="267.0" height="219.0" fill="none" stroke="#e7a052" stroke-width="2"/>
+<text x="364.79287999999997" y="294.50755000000004" font-size="12" fill="#f5d6ae" text-anchor="middle" font-weight="700">OPTICAL</text>
 <circle cx="200.0" cy="250.0" r="26" fill="#b3c6d0"/><circle cx="200.0" cy="250.0" r="22.5" fill="#eef4f8"/>
 <circle cx="530.0" cy="250.0" r="26" fill="#b3c6d0"/><circle cx="530.0" cy="250.0" r="22.5" fill="#eef4f8"/>
 <circle cx="200.0" cy="580.0" r="26" fill="#b3c6d0"/><circle cx="200.0" cy="580.0" r="22.5" fill="#eef4f8"/>
@@ -61,12 +59,12 @@
 <rect x="601" y="201.64" width="38" height="45.72" fill="#dab569" clip-path="url(#board)"/>
 <circle cx="620" cy="224.5" r="13.716" fill="#eef4f8"/>
 <text x="589" y="229.5" font-size="14" fill="#ffffff" text-anchor="end" font-weight="400">VCC</text>
-<circle cx="259.790" cy="496.780" r="21.75" fill="#eef4f8" stroke="#e7a052" stroke-width="2"/>
-<text x="259.79" y="466.03000000000003" font-size="14" fill="#f5d6ae" text-anchor="middle" font-weight="700">L1</text>
-<circle cx="469.340" cy="496.780" r="30.0" fill="#eef4f8" stroke="#e7a052" stroke-width="2"/>
-<text x="469.34" y="457.78000000000003" font-size="14" fill="#f5d6ae" text-anchor="middle" font-weight="700">L2</text>
-<circle cx="469.340" cy="334.480" r="21.75" fill="#eef4f8" stroke="#e7a052" stroke-width="2"/>
-<text x="469.34" y="303.73" font-size="14" fill="#f5d6ae" text-anchor="middle" font-weight="700">L3</text>
+<circle cx="259.799" cy="496.780" r="21.75" fill="#eef4f8" stroke="#e7a052" stroke-width="2"/>
+<text x="259.79891" y="466.02955" font-size="14" fill="#f5d6ae" text-anchor="middle" font-weight="700">L1</text>
+<circle cx="469.349" cy="496.780" r="30.0" fill="#eef4f8" stroke="#e7a052" stroke-width="2"/>
+<text x="469.34891" y="457.77955" font-size="14" fill="#f5d6ae" text-anchor="middle" font-weight="700">L2</text>
+<circle cx="469.349" cy="334.474" r="21.75" fill="#eef4f8" stroke="#e7a052" stroke-width="2"/>
+<text x="469.34891" y="303.72355" font-size="14" fill="#f5d6ae" text-anchor="middle" font-weight="700">L3</text>
 <rect x="293" y="596" width="144" height="58" rx="3" fill="#d4e3ec" stroke="#c6ac75"/>
 <text x="365" y="617" font-size="14" fill="#17384b" text-anchor="middle" font-weight="700">6P FPC</text>
 <rect x="323.5" y="630" width="8" height="22" fill="#d5ad5e"/>
