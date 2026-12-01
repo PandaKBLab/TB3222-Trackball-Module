@@ -1,5 +1,7 @@
 # 检查范围与状态
 
+[English](languages/GUIDE.en.md) · **简体中文** · [日本語](languages/GUIDE.ja.md) · [Deutsch](languages/GUIDE.de.md) · [Français](languages/GUIDE.fr.md) · [Español](languages/GUIDE.es.md) · [Português (Brasil)](languages/GUIDE.pt-BR.md) · [한국어](languages/GUIDE.ko.md) · [Italiano](languages/GUIDE.it.md) · [Русский](languages/GUIDE.ru.md) · [Polski](languages/GUIDE.pl.md)
+
 检查日期：2026-11-05。对象为 TB3222 对外接口资料包，传感器 **PAW3222LU-TJDU**。
 
 | 项目 | 本次状态 |
@@ -8,7 +10,7 @@
 | PCB 板厚 | 模块提供方确认为 1.0 mm |
 | 外形、固定孔、半孔及 FPC 线序 | 根据当前模块板图核对；对外资料使用统一脚号 |
 | 透镜孔 | 根据当前板图提取三个孔位；提供方确认默认使用 PAW3222LU-TJDU 原版配套透镜孔位 |
-| 三语 README | 英文、简体中文、日文互相链接；公共规格一致 |
+| 当时的 README | 英文、简体中文、日文互相链接；公共规格一致 |
 | KiCad 四个封装、四个符号 | KiCad 10.0.5 原生读取和 SVG 绘图通过；核对脚号、形状、位置、孔径和封装关联 |
 | 嘉立创EDA 四个封装、四个器件、两个符号 | 专业版 V4.1.93 本地库读写与回读；器件关联完整；六引脚符号关闭重开后确认保存 |
 | 宿主封装 | 半孔版 12 焊盘；半孔加固定孔版 12 焊盘 + 4 孔；机械版 0 焊盘 + 4 孔 |
@@ -26,3 +28,5 @@
 本库 `tools/check_package.py` 检查两种格式的焊盘/孔位一致性、本地文档链接、共同规格，以及是否混入制造 PCB 或未实测的键盘配置。该检查不能替代电气、光学、机械公差和制造工艺评审。
 
 资料仅包含对外模块轮廓、六信号符号、器件关联、接口和安装尺寸。没有模块内部原理图、布线、生产 PCB、Gerber、内部 BOM 或原始工程截图。
+
+2026-12-01 扩展为 11 种语言的 README 与技术指南。包检查覆盖各版本语言导航、同语言 README 与指南的双向链接、公共规格和指南的针脚表。此前硬件与固件的验证状态继续适用。

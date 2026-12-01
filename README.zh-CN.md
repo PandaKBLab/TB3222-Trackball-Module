@@ -1,6 +1,6 @@
 # TB3222 轨迹球模块
 
-[English](README.md) | **简体中文** | [日本語](README.ja.md)
+[English](README.md) · **简体中文** · [日本語](README.ja.md) · [Deutsch](docs/languages/README.de.md) · [Français](docs/languages/README.fr.md) · [Español](docs/languages/README.es.md) · [Português (Brasil)](docs/languages/README.pt-BR.md) · [한국어](docs/languages/README.ko.md) · [Italiano](docs/languages/README.it.md) · [Русский](docs/languages/README.ru.md) · [Polski](docs/languages/README.pl.md)
 
 用于 ZMK 键盘的轨迹球传感器模块，传感器具体型号为 **PixArt PAW3222LU-TJDU**。
 
@@ -33,12 +33,9 @@ ZMK 接入时，在键盘配置的 west 依赖中固定本库提交，启用 SPI
 
 ## 使用资料
 
-- [接口定义与引脚方向](docs/interface.md)
-- [机械尺寸、透镜孔位与安装方式](docs/mechanical-and-installation.md)
-- [ZMK 驱动接入说明](docs/zmk.md)
-- [KiCad / 嘉立创EDA 封装与导入方法](hardware/README.md)
-- [驱动来源与修改记录](docs/driver-provenance.md)
-- [检查范围与验证状态](docs/validation.md)
+[简体中文技术指南](docs/languages/GUIDE.zh-CN.md)汇总接口与引脚、机械尺寸、KiCad 和嘉立创 EDA 导入、A/B 开槽、ZMK 驱动、来源及验证状态。
+
+原专题页仍可直接查看：[接口](docs/interface.md) · [机械尺寸与安装](docs/mechanical-and-installation.md) · [器件库](hardware/README.md) · [ZMK](docs/zmk.md) · [驱动来源](docs/driver-provenance.md) · [验证](docs/validation.md)。
 
 **当前不发布键盘示例代码或示例固件。后续只加入真实键盘测试过的接入配置。** 驱动已作为本库的 Zephyr/ZMK 模块整理，实物通信、方向、睡眠和功耗仍需在目标键盘上测试。
 

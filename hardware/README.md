@@ -1,5 +1,7 @@
 # 器件、符号与宿主板封装
 
+[English](../docs/languages/GUIDE.en.md) · **简体中文** · [日本語](../docs/languages/GUIDE.ja.md) · [Deutsch](../docs/languages/GUIDE.de.md) · [Français](../docs/languages/GUIDE.fr.md) · [Español](../docs/languages/GUIDE.es.md) · [Português (Brasil)](../docs/languages/GUIDE.pt-BR.md) · [한국어](../docs/languages/GUIDE.ko.md) · [Italiano](../docs/languages/GUIDE.it.md) · [Русский](../docs/languages/GUIDE.ru.md) · [Polski](../docs/languages/GUIDE.pl.md)
+
 用于把 **TB3222 / PAW3222LU-TJDU 成品模块**装到键盘或载板上。全部封装由[对外接口参数](interface.json)生成，不包含模块内部器件、铜走线或制造板文件。
 
 ![四个版本](../docs/images/TB3222-cad-variants.svg)

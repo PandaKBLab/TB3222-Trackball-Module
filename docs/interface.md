@@ -1,5 +1,7 @@
 # 接口定义
 
+[English](languages/GUIDE.en.md) · **简体中文** · [日本語](languages/GUIDE.ja.md) · [Deutsch](languages/GUIDE.de.md) · [Français](languages/GUIDE.fr.md) · [Español](languages/GUIDE.es.md) · [Português (Brasil)](languages/GUIDE.pt-BR.md) · [한국어](languages/GUIDE.ko.md) · [Italiano](languages/GUIDE.it.md) · [Русский](languages/GUIDE.ru.md) · [Polski](languages/GUIDE.pl.md)
+
 传感器：**PAW3222LU-TJDU**。供电和全部接口逻辑均为 **3.3 V**。接线、插拔排线前断电。模块与键盘必须共地。
 
 ## 观察方向

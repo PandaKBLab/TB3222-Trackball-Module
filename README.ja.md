@@ -1,6 +1,6 @@
 # TB3222 トラックボールモジュール
 
-[English](README.md) | [简体中文](README.zh-CN.md) | **日本語**
+[English](README.md) · [简体中文](README.zh-CN.md) · **日本語** · [Deutsch](docs/languages/README.de.md) · [Français](docs/languages/README.fr.md) · [Español](docs/languages/README.es.md) · [Português (Brasil)](docs/languages/README.pt-BR.md) · [한국어](docs/languages/README.ko.md) · [Italiano](docs/languages/README.it.md) · [Русский](docs/languages/README.ru.md) · [Polski](docs/languages/README.pl.md)
 
 ZMK キーボードへの組み込み向けトラックボールセンサーモジュールです。搭載センサーの正確な型番は **PixArt PAW3222LU-TJDU** です。
 
@@ -69,7 +69,7 @@ M1.4/FPC 専用版は**電気パッドを持たない機械部品デバイス**�
 
 原点はモジュール外形の中心、1 番ランドは正方形 1.8 × 1.8 mm、残りは長円形 2.2 × 1.6 mm です。ホスト基板の推奨固定穴は Ø1.6 mm NPTH、モジュール自体の穴は Ø1.5 mm です。内部回路は含まれません。
 
-KiCad では `hardware/kicad/TB3222.pretty` をフットプリントライブラリーに追加します。EasyEDA ではネイティブ `.efoo` をプロフェッショナル版の封装ドキュメントとして取り込み、ライブラリーに保存してください。[導入方法](hardware/README.md)は中国語です。
+KiCad では `hardware/kicad/TB3222.pretty` をフットプリントライブラリーに追加します。EasyEDA ではネイティブ `.efoo` をプロフェッショナル版のフットプリントファイルとして取り込み、ライブラリーに保存してください。[導入方法](docs/languages/GUIDE.ja.md)を参照してください。
 
 ## ZMK ドライバー
 
@@ -81,14 +81,7 @@ KiCad では `hardware/kicad/TB3222.pretty` をフットプリントライブラ
 
 ## 詳細資料
 
-詳細ガイドは現在中国語です。README は英語・中国語・日本語で提供します。
-
-- [インターフェースとピン方向](docs/interface.md)
-- [寸法・レンズ穴・取付方法](docs/mechanical-and-installation.md)
-- [ZMK 組み込み条件](docs/zmk.md)
-- [フットプリントと導入方法](hardware/README.md)
-- [ドライバーの出典](docs/driver-provenance.md)
-- [検証状況](docs/validation.md)
+[日本語の技術ガイド](docs/languages/GUIDE.ja.md)では、インターフェース、寸法と取り付け、KiCad / EasyEDA ライブラリーの導入、A/B 開口、ZMK 設定、ドライバーの出典と検証状況を説明します。
 
 ## ライセンス
 

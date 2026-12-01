@@ -1,5 +1,7 @@
 # ZMK 驱动
 
+[English](languages/GUIDE.en.md) · **简体中文** · [日本語](languages/GUIDE.ja.md) · [Deutsch](languages/GUIDE.de.md) · [Français](languages/GUIDE.fr.md) · [Español](languages/GUIDE.es.md) · [Português (Brasil)](languages/GUIDE.pt-BR.md) · [한국어](languages/GUIDE.ko.md) · [Italiano](languages/GUIDE.it.md) · [Русский](languages/GUIDE.ru.md) · [Polski](languages/GUIDE.pl.md)
+
 驱动和模块资料在本仓库统一维护。传感器具体型号为 **PAW3222LU-TJDU**；驱动的设备树兼容名保留上游的 `pixart,paw3222`，这不是在声明其他型号可直接替换。
 
 **当前不发布键盘示例代码、示例引脚分配或示例固件。接入配置将在真实键盘测试后上传。** 本页说明驱动接口和后续集成所需条件。

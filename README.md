@@ -1,6 +1,6 @@
 # TB3222 Trackball Module
 
-**English** | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
+**English** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Deutsch](docs/languages/README.de.md) · [Français](docs/languages/README.fr.md) · [Español](docs/languages/README.es.md) · [Português (Brasil)](docs/languages/README.pt-BR.md) · [한국어](docs/languages/README.ko.md) · [Italiano](docs/languages/README.it.md) · [Русский](docs/languages/README.ru.md) · [Polski](docs/languages/README.pl.md)
 
 A trackball sensor module for ZMK keyboard integration, based specifically on the **PixArt PAW3222LU-TJDU**.
 
@@ -67,7 +67,7 @@ The FPC/M1.4-only variant is a **mechanical device with no electrical PCB pads**
 
 These footprints mount a finished TB3222 module onto a host board. Their origin is the module body center. Pin 1 is a square 1.8 × 1.8 mm land; the remaining lands are oval, 2.2 × 1.6 mm. Suggested host mounting holes are Ø1.6 mm NPTH; the module's own holes are Ø1.5 mm. They contain no internal circuitry.
 
-For KiCad, add `hardware/kicad/TB3222.pretty` to the footprint library table. For EasyEDA, import the native `.efoo` footprint document into the professional edition and save it to your library. See [import notes](hardware/README.md) (Chinese).
+For KiCad, add `hardware/kicad/TB3222.pretty` to the footprint library table. For EasyEDA, import the native `.efoo` footprint document into the professional edition and save it to your library. See the [PCB footprint and library import guide](docs/languages/GUIDE.en.md).
 
 ## ZMK driver
 
@@ -79,14 +79,7 @@ Add this repository as a pinned west dependency in your keyboard configuration. 
 
 ## Detailed documentation
 
-Detailed guides currently use Chinese; the README is available in all three languages.
-
-- [Interface and orientation](docs/interface.md)
-- [Dimensions, lens holes and installation](docs/mechanical-and-installation.md)
-- [ZMK requirements](docs/zmk.md)
-- [Footprints and import](hardware/README.md)
-- [Driver provenance](docs/driver-provenance.md)
-- [Validation status](docs/validation.md)
+[Technical guide in English](docs/languages/GUIDE.en.md) covers the pinout, mounting dimensions, KiCad and EasyEDA library import, A/B cutouts, ZMK setup, driver provenance, and validation status.
 
 ## License
 

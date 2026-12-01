@@ -1,5 +1,7 @@
 # 机械尺寸与安装
 
+[English](languages/GUIDE.en.md) · **简体中文** · [日本語](languages/GUIDE.ja.md) · [Deutsch](languages/GUIDE.de.md) · [Français](languages/GUIDE.fr.md) · [Español](languages/GUIDE.es.md) · [Português (Brasil)](languages/GUIDE.pt-BR.md) · [한국어](languages/GUIDE.ko.md) · [Italiano](languages/GUIDE.it.md) · [Русский](languages/GUIDE.ru.md) · [Polski](languages/GUIDE.pl.md)
+
 所有尺寸单位为 mm。视图为传感器面朝向观察者、FPC 座在下。尺寸来自当前模块板图；未声明加工公差，结构定版前请用实物确认配合。
 
 ![TB3222 机械与接口图](images/TB3222-interface.svg)

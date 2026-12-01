@@ -169,10 +169,53 @@ def check():
                 target=target.split('#')[0]
                 linked=(p.parent/target).resolve()
                 require(linked.is_relative_to(ROOT) and linked.exists(),f'Broken link: {rel} -> {target}')
-    for name in ['README.md','README.zh-CN.md','README.ja.md']:
-        text=(ROOT/name).read_text(encoding='utf-8')
-        require(all(x in text for x in ['PAW3222LU-TJDU','3.3 V','1.0 mm','M1.4','README']),f'{name}: missing common specification')
+    check_documentation_languages()
     return {'files_checked':len(files),'footprints':result,'status':'pass'}
+
+def check_documentation_languages():
+    languages = {
+        'en': 'English', 'zh-CN': '简体中文', 'ja': '日本語', 'de': 'Deutsch',
+        'fr': 'Français', 'es': 'Español', 'pt-BR': 'Português (Brasil)',
+        'ko': '한국어', 'it': 'Italiano', 'ru': 'Русский', 'pl': 'Polski',
+    }
+    localized = ROOT / 'docs/languages'
+    readmes = {
+        code: localized / f'README.{code}.md' for code in languages
+    }
+    readmes.update(en=ROOT / 'README.md', ja=ROOT / 'README.ja.md')
+    readmes['zh-CN'] = ROOT / 'README.zh-CN.md'
+    guides = {code: localized / f'GUIDE.{code}.md' for code in languages}
+    for pages, companions in [(readmes, guides), (guides, readmes)]:
+        for code, page in pages.items():
+            text = page.read_text(encoding='utf-8')
+            menu = text.splitlines()[2].split(' · ')
+            require(len(menu) == len(languages), f'{page.name}: incomplete language menu')
+            for entry, (target_code, label) in zip(menu, languages.items()):
+                if target_code == code:
+                    require(entry == f'**{label}**', f'{page.name}: wrong active language')
+                    continue
+                link = re.fullmatch(r'\[(.+)\]\(([^)]+)\)', entry)
+                require(
+                    link and link[1] == label and
+                    (page.parent / link[2]).resolve() == pages[target_code],
+                    f'{page.name}: incorrect link for {label}',
+                )
+            links = re.findall(r'\]\(([^)]+)\)', text)
+            require(
+                any((page.parent / link).resolve() == companions[code]
+                    for link in links if not link.startswith(('https:', 'http:'))),
+                f'{page.name}: missing link to its companion page',
+            )
+            for value in ['PAW3222LU-TJDU', '3.3 V', '1.0 mm', 'M1.4']:
+                require(value in text, f'{page.name}: missing common specification {value}')
+            if pages is guides:
+                for pin in D['pins']:
+                    coordinate = re.escape(f"{pin['edge_y']:.2f}")
+                    row = rf"^\| {pin['number']} \| {pin['signal']} \| [^|]+ \| {coordinate} \|$"
+                    require(
+                        re.search(row, text, re.M),
+                        f"{page.name}: missing pin row for {pin['signal']}",
+                    )
 
 def check_devices(variants):
     expected_names={v[0] for v in variants}
