@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1460" viewBox="0 0 1600 1460">
 <defs><pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#173a52" stroke-width=".6"/></pattern>
 <marker id="arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto-start-reverse"><path d="M7 1L1 4L7 7" fill="none" stroke="#75cde5" stroke-width="1.2"/></marker>
-</defs><rect width="1600" height="1460" fill="#eef4f8"/><g font-family="Microsoft YaHei,Arial,sans-serif">
-<text x="52.000" y="63.000" font-size="36" fill="#18394b" font-weight="700" text-anchor="start">TB3222 · A / B 款避让开槽设计</text>
-<text x="52.000" y="103.000" font-size="22" fill="#53788b" font-weight="400" text-anchor="start">A：透镜三脚独立开槽　 B：透镜 + 顶部阻容 + FPC 座连体镂空 · 单位 mm</text>
+</defs><rect width="1600" height="1460" fill="#eef4f8"/><g font-family="Arial,Helvetica,sans-serif">
+<text x="52.000" y="63.000" font-size="36" fill="#18394b" font-weight="700" text-anchor="start">TB3222 · Host-board cutouts A / B</text>
+<text x="52.000" y="103.000" font-size="22" fill="#53788b" font-weight="400" text-anchor="start">A · Three lens-post slots  |  B · One cutout for the lens, passives and FPC connector  |  Dimensions in mm</text>
 <rect x="1270" y="34" width="278" height="48" rx="24" fill="#dcebf4"/>
-<text x="1409.000" y="66.000" font-size="21" fill="#24648a" font-weight="700" text-anchor="middle">已确认 · A / B 设计</text>
+<text x="1409.000" y="66.000" font-size="21" fill="#24648a" font-weight="700" text-anchor="middle">A / B · REVIEWED DESIGN</text>
 <line x1="52.000" y1="132.000" x2="1548.000" y2="132.000" stroke="#cbdce6" stroke-width="1"/>
 <rect x="52" y="163" width="724" height="842" rx="20" fill="#fff" stroke="#d0e0e9"/>
-<text x="78.000" y="207.000" font-size="25" fill="#18394b" font-weight="700" text-anchor="start">A · 透镜三脚槽 / 保留中部基材</text>
-<text x="78.000" y="241.000" font-size="18" fill="#53788b" font-weight="400" text-anchor="start">传感器面朝上 · FPC 朝下 · 17 × 17 mm 模块</text>
+<text x="78.000" y="207.000" font-size="25" fill="#18394b" font-weight="700" text-anchor="start">A · Lens-post slots with the center intact</text>
+<text x="78.000" y="241.000" font-size="18" fill="#53788b" font-weight="400" text-anchor="start">Sensor face up · FPC at bottom · 17 × 17 mm module</text>
 <rect x="70" y="267" width="688" height="592" rx="12" fill="#092239"/>
 <rect x="70" y="267" width="688" height="592" rx="12" fill="url(#grid)"/>
 <rect x="201.500" y="323.000" width="425.000" height="425.000" rx="25.000" fill="#194b70" stroke="#7da2b8" stroke-width="1.5" stroke-dasharray="7 5"/>
@@ -78,15 +78,15 @@
 <line x1="201.500" y1="318.000" x2="201.500" y2="293.000" stroke="#75cde5" stroke-width="1"/>
 <line x1="626.500" y1="318.000" x2="626.500" y2="293.000" stroke="#75cde5" stroke-width="1"/>
 <line x1="201.500" y1="301.000" x2="626.500" y2="301.000" stroke="#75cde5" stroke-width="1" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-<text x="414.000" y="289.000" font-size="16" fill="#a9dcec" font-weight="400" text-anchor="middle">模块外形 17.0</text>
+<text x="414.000" y="289.000" font-size="16" fill="#a9dcec" font-weight="400" text-anchor="middle">Module width 17.0</text>
 <text x="414.000" y="738.000" font-size="18" fill="#d2e6f0" font-weight="700" text-anchor="middle">FPC ↓</text>
-<text x="414.000" y="803.000" font-size="18" fill="#a9dcec" font-weight="400" text-anchor="middle">3 个独立贯穿长圆槽</text>
-<text x="80.000" y="904.000" font-size="23" fill="#18394b" font-weight="700" text-anchor="start">三脚长圆槽；透镜主体区域保留基材</text>
-<text x="80.000" y="942.000" font-size="18" fill="#53788b" font-weight="400" text-anchor="start">小槽 2.0 × 2.4（2 个）；大槽 2.5 × 2.9（1 个）</text>
-<text x="80.000" y="975.000" font-size="18" fill="#53788b" font-weight="400" text-anchor="start">沿用原三孔中心；白色丝印避开槽口</text>
+<text x="414.000" y="803.000" font-size="18" fill="#a9dcec" font-weight="400" text-anchor="middle">Three separate oblong through-slots</text>
+<text x="80.000" y="904.000" font-size="23" fill="#18394b" font-weight="700" text-anchor="start">The board remains intact under the lens body</text>
+<text x="80.000" y="942.000" font-size="18" fill="#53788b" font-weight="400" text-anchor="start">Two 2.0 × 2.4 slots and one 2.5 × 2.9 slot</text>
+<text x="80.000" y="975.000" font-size="18" fill="#53788b" font-weight="400" text-anchor="start">Slots share the original hole centers. Silkscreen clears the slots.</text>
 <rect x="824" y="163" width="724" height="842" rx="20" fill="#fff" stroke="#d0e0e9"/>
-<text x="850.000" y="207.000" font-size="25" fill="#18394b" font-weight="700" text-anchor="start">B · 透镜 + 阻容 + FPC 座镂空</text>
-<text x="850.000" y="241.000" font-size="18" fill="#53788b" font-weight="400" text-anchor="start">传感器面朝上 · FPC 朝下 · 17 × 17 mm 模块</text>
+<text x="850.000" y="207.000" font-size="25" fill="#18394b" font-weight="700" text-anchor="start">B · Cutout for lens, passives and FPC</text>
+<text x="850.000" y="241.000" font-size="18" fill="#53788b" font-weight="400" text-anchor="start">Sensor face up · FPC at bottom · 17 × 17 mm module</text>
 <rect x="842" y="267" width="688" height="592" rx="12" fill="#092239"/>
 <rect x="842" y="267" width="688" height="592" rx="12" fill="url(#grid)"/>
 <rect x="973.500" y="323.000" width="425.000" height="425.000" rx="25.000" fill="#194b70" stroke="#7da2b8" stroke-width="1.5" stroke-dasharray="7 5"/>
@@ -94,9 +94,9 @@
 <path d="M1104.7500,395.5000 A20.0000,20.0000 0 0 1 1124.7500,375.5000 L1249.7500,375.5000 A20.0000,20.0000 0 0 1 1269.7500,395.5000 L1269.7500,425.0896 A5.0000,5.0000 0 0 0 1274.7500,430.0896 L1293.0301,430.0896 A19.0473,19.0473 0 0 1 1312.0774,449.1369 L1312.0774,622.9877 A19.6020,19.6020 0 0 1 1292.4754,642.5896 L1273.5175,642.5896 A5.0000,5.0000 0 0 0 1268.5175,647.5896 L1268.5175,745.5000 A20.0000,20.0000 0 0 1 1248.5175,765.5000 L1123.5175,765.5000 A20.0000,20.0000 0 0 1 1103.5175,745.5000 L1103.5175,647.5896 A5.0000,5.0000 0 0 0 1098.5175,642.5896 L1079.3504,642.5896 A19.7730,19.7730 0 0 1 1059.5774,622.8166 L1059.5774,450.0896 A20.0000,20.0000 0 0 1 1079.5774,430.0896 L1099.7500,430.0896 A5.0000,5.0000 0 0 0 1104.7500,425.0896 Z" fill="none" stroke="#fff" stroke-width="3.75"/>
 <rect x="1125.291" y="390.539" width="123.984" height="51.022" rx="0.000" fill="none" stroke="#799aab" stroke-width="1" stroke-dasharray="4 3"/>
 <rect x="1118.267" y="639.382" width="135.500" height="106.925" rx="0.000" fill="none" stroke="#799aab" stroke-width="1" stroke-dasharray="4 3"/>
-<text x="1187.250" y="420.500" font-size="16" fill="#38647a" font-weight="700" text-anchor="middle">阻容避让</text>
-<text x="1186.017" y="695.500" font-size="16" fill="#38647a" font-weight="700" text-anchor="middle">FPC 座避让</text>
-<text x="1186.000" y="540.500" font-size="20" fill="#38647a" font-weight="700" text-anchor="middle">透镜避让</text>
+<text x="1187.250" y="420.500" font-size="16" fill="#38647a" font-weight="700" text-anchor="middle">Passives</text>
+<text x="1186.017" y="695.500" font-size="16" fill="#38647a" font-weight="700" text-anchor="middle">FPC connector</text>
+<text x="1186.000" y="540.500" font-size="20" fill="#38647a" font-weight="700" text-anchor="middle">Lens</text>
 <rect x="1074.577" y="445.090" width="222.500" height="182.500" rx="0.000" fill="none" stroke="#63d4ee" stroke-width="1.6" stroke-dasharray="6 4"/>
 <circle cx="1098.332" cy="603.650" r="18.125" fill="none" stroke="#63d4ee" stroke-width="1.5" stroke-dasharray="3 3"/>
 <circle cx="1272.957" cy="603.650" r="25.000" fill="none" stroke="#63d4ee" stroke-width="1.5" stroke-dasharray="3 3"/>
@@ -152,21 +152,21 @@
 <line x1="973.500" y1="318.000" x2="973.500" y2="293.000" stroke="#75cde5" stroke-width="1"/>
 <line x1="1398.500" y1="318.000" x2="1398.500" y2="293.000" stroke="#75cde5" stroke-width="1"/>
 <line x1="973.500" y1="301.000" x2="1398.500" y2="301.000" stroke="#75cde5" stroke-width="1" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-<text x="1186.000" y="289.000" font-size="16" fill="#a9dcec" font-weight="400" text-anchor="middle">模块外形 17.0</text>
+<text x="1186.000" y="289.000" font-size="16" fill="#a9dcec" font-weight="400" text-anchor="middle">Module width 17.0</text>
 <text x="1186.000" y="788.000" font-size="18" fill="#d2e6f0" font-weight="700" text-anchor="middle">FPC ↓</text>
 <line x1="1067.077" y1="790.000" x2="1067.077" y2="811.000" stroke="#75cde5" stroke-width="1"/>
 <line x1="1304.577" y1="790.000" x2="1304.577" y2="811.000" stroke="#75cde5" stroke-width="1"/>
 <line x1="1067.077" y1="803.000" x2="1304.577" y2="803.000" stroke="#75cde5" stroke-width="1" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-<text x="1185.827" y="827.000" font-size="17" fill="#a9dcec" font-weight="400" text-anchor="middle">中部开口宽 9.50</text>
-<text x="852.000" y="904.000" font-size="23" fill="#18394b" font-weight="700" text-anchor="start">连体异形贯穿开口 · 转角 R0.5</text>
-<text x="852.000" y="942.000" font-size="18" fill="#53788b" font-weight="400" text-anchor="start">顶部阻容、中部透镜、底部 FPC 座连通避让</text>
-<text x="852.000" y="975.000" font-size="18" fill="#53788b" font-weight="400" text-anchor="start">FPC 槽超出模块下边投影 0.4 mm</text>
+<text x="1185.827" y="827.000" font-size="17" fill="#a9dcec" font-weight="400" text-anchor="middle">Center opening width 9.50</text>
+<text x="852.000" y="904.000" font-size="23" fill="#18394b" font-weight="700" text-anchor="start">One through-cutout with R0.5 corners</text>
+<text x="852.000" y="942.000" font-size="18" fill="#53788b" font-weight="400" text-anchor="start">Top passives, central lens and bottom FPC share the opening.</text>
+<text x="852.000" y="975.000" font-size="18" fill="#53788b" font-weight="400" text-anchor="start">The FPC cutout extends 0.4 mm past the lower module edge.</text>
 <rect x="52" y="1033" width="724" height="328" rx="18" fill="#fff" stroke="#d0e0e9"/>
 <rect x="824" y="1033" width="724" height="328" rx="18" fill="#fff" stroke="#d0e0e9"/>
-<text x="80.000" y="1075.000" font-size="24" fill="#18394b" font-weight="700" text-anchor="start">A 款：原孔位与拟定槽尺寸</text>
-<text x="80.000" y="1115.000" font-size="18" fill="#53788b" font-weight="400" text-anchor="start">编号</text>
-<text x="185.000" y="1115.000" font-size="18" fill="#53788b" font-weight="400" text-anchor="start">中心 X / Y（距模块左上角）</text>
-<text x="548.000" y="1115.000" font-size="18" fill="#53788b" font-weight="400" text-anchor="start">槽宽 × 槽长</text>
+<text x="80.000" y="1075.000" font-size="24" fill="#18394b" font-weight="700" text-anchor="start">A · Original hole centers and slot sizes</text>
+<text x="80.000" y="1115.000" font-size="18" fill="#53788b" font-weight="400" text-anchor="start">ID</text>
+<text x="185.000" y="1115.000" font-size="18" fill="#53788b" font-weight="400" text-anchor="start">Center X / Y from module top left</text>
+<text x="548.000" y="1115.000" font-size="18" fill="#53788b" font-weight="400" text-anchor="start">Slot width × length</text>
 <text x="80.000" y="1155.000" font-size="20" fill="#18394b" font-weight="700" text-anchor="start">L1</text>
 <text x="185.000" y="1155.000" font-size="20" fill="#18394b" font-weight="400" text-anchor="start">4.993 / 11.226</text>
 <text x="548.000" y="1155.000" font-size="20" fill="#18394b" font-weight="400" text-anchor="start">2.0 × 2.4</text>
@@ -176,15 +176,15 @@
 <text x="80.000" y="1241.000" font-size="20" fill="#18394b" font-weight="700" text-anchor="start">L3</text>
 <text x="185.000" y="1241.000" font-size="20" fill="#18394b" font-weight="400" text-anchor="start">11.978 / 5.816</text>
 <text x="548.000" y="1241.000" font-size="20" fill="#18394b" font-weight="400" text-anchor="start">2.0 × 2.4</text>
-<text x="80.000" y="1302.000" font-size="19" fill="#53788b" font-weight="400" text-anchor="start">原孔：L1 / L3 Ø1.45；L2 Ø2.00。</text>
-<text x="80.000" y="1335.000" font-size="19" fill="#53788b" font-weight="400" text-anchor="start">槽相对原孔最少留约 0.25 mm / 边。</text>
-<text x="852.000" y="1075.000" font-size="24" fill="#18394b" font-weight="700" text-anchor="start">B 款：三处区域合并为一个开口</text>
-<text x="852.000" y="1120.000" font-size="21" fill="#18394b" font-weight="400" text-anchor="start">顶部阻容区：6.0 × 3.0</text>
-<text x="852.000" y="1163.000" font-size="21" fill="#18394b" font-weight="400" text-anchor="start">中部透镜区：9.5 × 7.9</text>
-<text x="852.000" y="1206.000" font-size="21" fill="#18394b" font-weight="400" text-anchor="start">底部 FPC 区：6.0 × 5.0</text>
-<text x="852.000" y="1264.000" font-size="18" fill="#53788b" font-weight="400" text-anchor="start">上述区域相互重叠连通；三处透镜脚也落在开口内。</text>
-<text x="852.000" y="1299.000" font-size="18" fill="#53788b" font-weight="400" text-anchor="start">白色为顶层丝印，橙色为铣槽轮廓。</text>
-<text x="852.000" y="1334.000" font-size="18" fill="#53788b" font-weight="400" text-anchor="start">青色虚线为原板框 / 原孔，仅用于核对。</text>
-<text x="52.000" y="1400.000" font-size="20" fill="#53788b" font-weight="400" text-anchor="start">方形 1 号脚、其余长圆焊盘及 4 个安装孔保持原设置；不含内部线路。</text>
-<text x="52.000" y="1435.000" font-size="18" fill="#53788b" font-weight="400" text-anchor="start">宿主板封装设计；原模块 PCB 不变。槽位按原板二维占位留余量，实物装配待确认。</text>
+<text x="80.000" y="1302.000" font-size="19" fill="#53788b" font-weight="400" text-anchor="start">Original holes · L1 / L3 Ø1.45 · L2 Ø2.00</text>
+<text x="80.000" y="1335.000" font-size="19" fill="#53788b" font-weight="400" text-anchor="start">Minimum slot clearance is about 0.25 mm per side.</text>
+<text x="852.000" y="1075.000" font-size="24" fill="#18394b" font-weight="700" text-anchor="start">B · Three zones form one opening</text>
+<text x="852.000" y="1120.000" font-size="21" fill="#18394b" font-weight="400" text-anchor="start">Top passive component zone · 6.0 × 3.0</text>
+<text x="852.000" y="1163.000" font-size="21" fill="#18394b" font-weight="400" text-anchor="start">Central lens zone · 9.5 × 7.9</text>
+<text x="852.000" y="1206.000" font-size="21" fill="#18394b" font-weight="400" text-anchor="start">Bottom FPC connector zone · 6.0 × 5.0</text>
+<text x="852.000" y="1264.000" font-size="18" fill="#53788b" font-weight="400" text-anchor="start">The overlapping zones also clear all three lens posts.</text>
+<text x="852.000" y="1299.000" font-size="18" fill="#53788b" font-weight="400" text-anchor="start">White shows top silkscreen. Orange shows the milled cutout.</text>
+<text x="852.000" y="1334.000" font-size="18" fill="#53788b" font-weight="400" text-anchor="start">Dashed cyan marks the original outline and holes for reference.</text>
+<text x="52.000" y="1400.000" font-size="20" fill="#53788b" font-weight="400" text-anchor="start">Pin 1 stays square, the other pads stay oblong, and all four mounting holes keep their positions. The diagram omits internal routing.</text>
+<text x="52.000" y="1435.000" font-size="18" fill="#53788b" font-weight="400" text-anchor="start">Cutouts apply to the host PCB. Dimensions reflect the module drawing. Verify fit with the actual parts.</text>
 </g></svg>
